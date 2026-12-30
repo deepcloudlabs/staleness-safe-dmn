@@ -15,7 +15,7 @@ A cached value may be out of date. Whether this matters depends on the decision 
 | [supplement.pdf](supplement.pdf) | Protocol traces, data preparation, all settings, proof statements. Start here for details |
 | [experiments/](experiments) | Python code, input data and stored results |
 | [experiments/tables/](experiments/tables) | The capital and air quality tables as DMN files |
-| [experiments/results/](experiments/results) | Every number of the paper, as JSON, NPZ and logs |
+| [experiments/results/](experiments/results) | Stored results behind the numbers of the paper, as JSON, NPZ and logs |
 | [lean/](lean) | Proofs in Lean 4, see [lean/README.md](lean/README.md) |
 | [src/](src) | LaTeX source of the supplement and its generated tables |
 
