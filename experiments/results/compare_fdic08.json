@@ -1,0 +1,2828 @@
+{
+ "rows": [
+  {
+   "policy": "all|0.2",
+   "reads": 0.6134463425030329,
+   "error": 0.009606872356470704,
+   "wrong": 586,
+   "decisions": 60998,
+   "tuned": NaN,
+   "one_ttl": NaN,
+   "tuned_reads_same_error": 1.061858889119619,
+   "counts": {
+    "decisions": 60998,
+    "wrong": 586,
+    "reads": 37419,
+    "calls": 12473,
+    "rounds": 12473,
+    "optimistic": 556,
+    "reused": 48525,
+    "wrong_reused": 586,
+    "stale": 159204,
+    "left_envelope": 34216,
+    "left_box": 1548,
+    "any_left": 883,
+    "reused_any_left": 589,
+    "reused_left": 1051,
+    "read_outside": 497,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 16462,
+    "reused_any_env": 15205,
+    "reused_env": 31436
+   }
+  },
+  {
+   "policy": "once|0.2",
+   "reads": 0.5057870749860651,
+   "error": 0.009705236237253681,
+   "wrong": 592,
+   "decisions": 60998,
+   "tuned": NaN,
+   "one_ttl": NaN,
+   "tuned_reads_same_error": 1.0558158858881834,
+   "phases": {
+    "independent": NaN,
+    "independent_ratio": null,
+    "other_seeds": {
+     "common": [
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN
+     ],
+     "independent": [
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 592,
+    "reads": 30852,
+    "calls": 13088,
+    "rounds": 13121,
+    "optimistic": 562,
+    "reused": 47910,
+    "wrong_reused": 584,
+    "stale": 159204,
+    "left_envelope": 35124,
+    "left_box": 2009,
+    "any_left": 1210,
+    "reused_any_left": 674,
+    "reused_left": 1165,
+    "read_outside": 241,
+    "reopened": 33,
+    "extra_reads": 40,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 17240,
+    "reused_any_env": 15449,
+    "reused_env": 31667
+   }
+  },
+  {
+   "policy": "adaptive|0.2",
+   "reads": 0.4965736581527263,
+   "error": 0.009803600118036658,
+   "wrong": 598,
+   "decisions": 60998,
+   "tuned": NaN,
+   "one_ttl": NaN,
+   "tuned_reads_same_error": 1.0497728826567476,
+   "counts": {
+    "decisions": 60998,
+    "wrong": 598,
+    "reads": 30290,
+    "calls": 13107,
+    "rounds": 14430,
+    "optimistic": 577,
+    "reused": 47891,
+    "wrong_reused": 575,
+    "stale": 159204,
+    "left_envelope": 35229,
+    "left_box": 2067,
+    "any_left": 1229,
+    "reused_any_left": 661,
+    "reused_left": 1145,
+    "read_outside": 195,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 17271,
+    "reused_any_env": 15436,
+    "reused_env": 31667
+   }
+  },
+  {
+   "policy": "single|0.2",
+   "reads": 0.4925243450604938,
+   "error": 0.010787238925866421,
+   "wrong": 658,
+   "decisions": 60998,
+   "tuned": NaN,
+   "one_ttl": NaN,
+   "tuned_reads_same_error": 1.0170689296134607,
+   "counts": {
+    "decisions": 60998,
+    "wrong": 658,
+    "reads": 30043,
+    "calls": 13013,
+    "rounds": 13013,
+    "optimistic": 569,
+    "reused": 47985,
+    "wrong_reused": 619,
+    "stale": 159204,
+    "left_envelope": 35250,
+    "left_box": 2102,
+    "any_left": 1239,
+    "reused_any_left": 704,
+    "reused_left": 1233,
+    "read_outside": 178,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 17293,
+    "reused_any_env": 15475,
+    "reused_env": 31752
+   }
+  },
+  {
+   "policy": "column|0.2",
+   "reads": 0.5224761467589101,
+   "error": 0.009738024197514673,
+   "wrong": 594,
+   "decisions": 60998,
+   "tuned": NaN,
+   "one_ttl": NaN,
+   "tuned_reads_same_error": 1.0538015514777048,
+   "counts": {
+    "decisions": 60998,
+    "wrong": 594,
+    "reads": 31870,
+    "calls": 13253,
+    "rounds": 13253,
+    "optimistic": 562,
+    "reused": 47745,
+    "wrong_reused": 563,
+    "stale": 159204,
+    "left_envelope": 34921,
+    "left_box": 1833,
+    "any_left": 1093,
+    "reused_any_left": 581,
+    "reused_left": 1013,
+    "read_outside": 365,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 17117,
+    "reused_any_env": 15332,
+    "reused_env": 31416
+   }
+  },
+  {
+   "policy": "all|0.1",
+   "reads": 0.9091281681366602,
+   "error": 0.004049313092232532,
+   "wrong": 247,
+   "decisions": 60998,
+   "tuned": 0.014443139206967843,
+   "one_ttl": 0.020440396234848734,
+   "neighbours": [
+    {
+     "vector": "(3, 8, 8)",
+     "reads": 0.8979966556280534,
+     "error": 0.014820158037968458
+    },
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    }
+   ],
+   "share_of_dearer": 0.0769143633892157,
+   "tuned_reads_same_error": 1.4032885716957326,
+   "entities": {
+    "ratio": [
+     3.000944881162135,
+     4.2764132475400105
+    ],
+    "difference": [
+     0.0091341586177175,
+     0.011731923588789545
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 247,
+    "reads": 55455,
+    "calls": 18485,
+    "rounds": 18485,
+    "optimistic": 237,
+    "reused": 42513,
+    "wrong_reused": 247,
+    "stale": 159204,
+    "left_envelope": 16273,
+    "left_box": 753,
+    "any_left": 418,
+    "reused_any_left": 248,
+    "reused_left": 424,
+    "read_outside": 329,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 7978,
+    "reused_any_env": 6623,
+    "reused_env": 13414
+   }
+  },
+  {
+   "policy": "once|0.1",
+   "reads": 0.6830223941768583,
+   "error": 0.0042460408537984854,
+   "wrong": 259,
+   "decisions": 60998,
+   "tuned": NaN,
+   "one_ttl": NaN,
+   "tuned_reads_same_error": 1.3912025652328615,
+   "phases": {
+    "independent": NaN,
+    "independent_ratio": null,
+    "other_seeds": {
+     "common": [
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN
+     ],
+     "independent": [
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 259,
+    "reads": 41663,
+    "calls": 19104,
+    "rounds": 19114,
+    "optimistic": 249,
+    "reused": 41894,
+    "wrong_reused": 240,
+    "stale": 159204,
+    "left_envelope": 17453,
+    "left_box": 1050,
+    "any_left": 626,
+    "reused_any_left": 255,
+    "reused_left": 433,
+    "read_outside": 200,
+    "reopened": 10,
+    "extra_reads": 10,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 8913,
+    "reused_any_env": 7000,
+    "reused_env": 13785
+   }
+  },
+  {
+   "policy": "adaptive|0.1",
+   "reads": 0.6578576346765468,
+   "error": 0.0042460408537984854,
+   "wrong": 259,
+   "decisions": 60998,
+   "tuned": NaN,
+   "one_ttl": NaN,
+   "tuned_reads_same_error": 1.3912025652328615,
+   "counts": {
+    "decisions": 60998,
+    "wrong": 259,
+    "reads": 40128,
+    "calls": 19156,
+    "rounds": 24268,
+    "optimistic": 251,
+    "reused": 41842,
+    "wrong_reused": 236,
+    "stale": 159204,
+    "left_envelope": 17645,
+    "left_box": 1191,
+    "any_left": 726,
+    "reused_any_left": 268,
+    "reused_left": 447,
+    "read_outside": 139,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 9045,
+    "reused_any_env": 7015,
+    "reused_env": 13807
+   }
+  },
+  {
+   "policy": "single|0.1",
+   "reads": 0.6551198399947539,
+   "error": 0.005377225482802715,
+   "wrong": 328,
+   "decisions": 60998,
+   "tuned": NaN,
+   "one_ttl": NaN,
+   "tuned_reads_same_error": 1.3217080280713516,
+   "counts": {
+    "decisions": 60998,
+    "wrong": 328,
+    "reads": 39961,
+    "calls": 18955,
+    "rounds": 18955,
+    "optimistic": 251,
+    "reused": 42043,
+    "wrong_reused": 289,
+    "stale": 159204,
+    "left_envelope": 17610,
+    "left_box": 1146,
+    "any_left": 716,
+    "reused_any_left": 319,
+    "reused_left": 514,
+    "read_outside": 124,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 9040,
+    "reused_any_env": 7065,
+    "reused_env": 13899
+   }
+  },
+  {
+   "policy": "column|0.1",
+   "reads": 0.6889570149840979,
+   "error": 0.004295222794189974,
+   "wrong": 262,
+   "decisions": 60998,
+   "tuned": NaN,
+   "one_ttl": NaN,
+   "tuned_reads_same_error": 1.3881810636171434,
+   "counts": {
+    "decisions": 60998,
+    "wrong": 262,
+    "reads": 42025,
+    "calls": 19217,
+    "rounds": 19217,
+    "optimistic": 247,
+    "reused": 41781,
+    "wrong_reused": 232,
+    "stale": 159204,
+    "left_envelope": 17413,
+    "left_box": 1023,
+    "any_left": 617,
+    "reused_any_left": 239,
+    "reused_left": 398,
+    "read_outside": 230,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 8890,
+    "reused_any_env": 6970,
+    "reused_env": 13733
+   }
+  },
+  {
+   "policy": "all|0.05",
+   "reads": 1.2694842453850945,
+   "error": 0.0015410341322666316,
+   "wrong": 94,
+   "decisions": 60998,
+   "tuned": 0.00622728856194601,
+   "one_ttl": 0.013638959513079031,
+   "neighbours": [
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    },
+    {
+     "vector": "(1, 8, 8)",
+     "reads": 1.477818944883439,
+     "error": 0.002836158562575822
+    }
+   ],
+   "share_of_dearer": 0.5211755840241142,
+   "tuned_reads_same_error": 1.8885974403532357,
+   "entities": {
+    "ratio": [
+     3.043518191978312,
+     5.45685312928818
+    ],
+    "difference": [
+     0.0037951858004150987,
+     0.005591121460508384
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 94,
+    "reads": 77436,
+    "calls": 25812,
+    "rounds": 25812,
+    "optimistic": 85,
+    "reused": 35186,
+    "wrong_reused": 94,
+    "stale": 159204,
+    "left_envelope": 7127,
+    "left_box": 368,
+    "any_left": 208,
+    "reused_any_left": 94,
+    "reused_left": 165,
+    "read_outside": 203,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 3456,
+    "reused_any_env": 2277,
+    "reused_env": 4668
+   }
+  },
+  {
+   "policy": "once|0.05",
+   "reads": 0.9555723138463557,
+   "error": 0.0017377618938325848,
+   "wrong": 106,
+   "decisions": 60998,
+   "tuned": 0.012870098929759082,
+   "one_ttl": 0.019289989967458603,
+   "neighbours": [
+    {
+     "vector": "(3, 8, 8)",
+     "reads": 0.8979966556280534,
+     "error": 0.014820158037968458
+    },
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    }
+   ],
+   "share_of_dearer": 0.39782510194834614,
+   "tuned_reads_same_error": 1.8105579028640957,
+   "phases": {
+    "independent": 0.012464760570422397,
+    "independent_ratio": [
+     5.705036712445207,
+     9.148371615218608
+    ],
+    "other_seeds": {
+     "common": [
+      0.012661093515846883,
+      0.012475935965890469,
+      0.013205165099255052,
+      0.013043301386291728,
+      0.012726581841260338,
+      0.013044954838431702,
+      0.013043278991500627,
+      0.013303394136238671,
+      0.012557394103172845
+     ],
+     "independent": [
+      0.013194501353776667,
+      0.01329110569722123,
+      0.013157520676187997,
+      0.012927754145442099,
+      0.012785597298643607,
+      0.013245233128235898,
+      0.012681528045195328,
+      0.013088669625927899,
+      0.013061492613211047
+     ]
+    }
+   },
+   "entities": {
+    "ratio": [
+     5.901277167153856,
+     9.554052915402764
+    ],
+    "difference": [
+     0.00994636261808367,
+     0.012333126461342277
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 106,
+    "reads": 58288,
+    "calls": 29249,
+    "rounds": 29250,
+    "optimistic": 97,
+    "reused": 31749,
+    "wrong_reused": 75,
+    "stale": 159204,
+    "left_envelope": 8093,
+    "left_box": 500,
+    "any_left": 316,
+    "reused_any_left": 80,
+    "reused_left": 141,
+    "read_outside": 134,
+    "reopened": 1,
+    "extra_reads": 1,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 4441,
+    "reused_any_env": 2541,
+    "reused_env": 4684
+   }
+  },
+  {
+   "policy": "adaptive|0.05",
+   "reads": 0.9254401783665038,
+   "error": 0.0017213679137020885,
+   "wrong": 105,
+   "decisions": 60998,
+   "tuned": 0.013890659476709206,
+   "one_ttl": 0.020036353087636176,
+   "neighbours": [
+    {
+     "vector": "(3, 8, 8)",
+     "reads": 0.8979966556280534,
+     "error": 0.014820158037968458
+    },
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    }
+   ],
+   "share_of_dearer": 0.18962392387856797,
+   "tuned_reads_same_error": 1.8155241559682846,
+   "entities": {
+    "ratio": [
+     6.566275962895743,
+     10.285252961589876
+    ],
+    "difference": [
+     0.01082621939324793,
+     0.013484436173165722
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 105,
+    "reads": 56450,
+    "calls": 29282,
+    "rounds": 40590,
+    "optimistic": 103,
+    "reused": 31716,
+    "wrong_reused": 70,
+    "stale": 159204,
+    "left_envelope": 8228,
+    "left_box": 574,
+    "any_left": 361,
+    "reused_any_left": 76,
+    "reused_left": 130,
+    "read_outside": 90,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 4525,
+    "reused_any_env": 2539,
+    "reused_env": 4674
+   }
+  },
+  {
+   "policy": "single|0.05",
+   "reads": 0.9236040525918883,
+   "error": 0.0029345224433587986,
+   "wrong": 179,
+   "decisions": 60998,
+   "tuned": 0.013952848149863948,
+   "one_ttl": 0.020081833321292264,
+   "neighbours": [
+    {
+     "vector": "(3, 8, 8)",
+     "reads": 0.8979966556280534,
+     "error": 0.014820158037968458
+    },
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    }
+   ],
+   "share_of_dearer": 0.17693701857725397,
+   "tuned_reads_same_error": 1.4717759416520033,
+   "entities": {
+    "ratio": [
+     3.943874969578193,
+     5.8573601831151745
+    ],
+    "difference": [
+     0.009774434143815899,
+     0.012255261103156842
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 179,
+    "reads": 56338,
+    "calls": 29007,
+    "rounds": 29007,
+    "optimistic": 98,
+    "reused": 31991,
+    "wrong_reused": 135,
+    "stale": 159204,
+    "left_envelope": 8216,
+    "left_box": 530,
+    "any_left": 350,
+    "reused_any_left": 113,
+    "reused_left": 172,
+    "read_outside": 78,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 4517,
+    "reused_any_env": 2595,
+    "reused_env": 4776
+   }
+  },
+  {
+   "policy": "column|0.05",
+   "reads": 0.9580805928063215,
+   "error": 0.0017049739335715925,
+   "wrong": 104,
+   "decisions": 60998,
+   "tuned": 0.012785144760181626,
+   "one_ttl": 0.019227860719696274,
+   "neighbours": [
+    {
+     "vector": "(3, 8, 8)",
+     "reads": 0.8979966556280534,
+     "error": 0.014820158037968458
+    },
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    }
+   ],
+   "share_of_dearer": 0.4151563207974623,
+   "tuned_reads_same_error": 1.8204904090724736,
+   "entities": {
+    "ratio": [
+     5.979347831128054,
+     9.693490523731976
+    ],
+    "difference": [
+     0.009901920054616332,
+     0.012272791812531124
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 104,
+    "reads": 58441,
+    "calls": 29307,
+    "rounds": 29307,
+    "optimistic": 95,
+    "reused": 31691,
+    "wrong_reused": 70,
+    "stale": 159204,
+    "left_envelope": 8062,
+    "left_box": 468,
+    "any_left": 301,
+    "reused_any_left": 71,
+    "reused_left": 118,
+    "read_outside": 154,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 4423,
+    "reused_any_env": 2531,
+    "reused_env": 4660
+   }
+  },
+  {
+   "policy": "all|0.02",
+   "reads": 1.6532509262598774,
+   "error": 0.00029509164234892946,
+   "wrong": 18,
+   "decisions": 60998,
+   "tuned": 0.002257044216890735,
+   "one_ttl": 0.008683204911841467,
+   "neighbours": [
+    {
+     "vector": "(1, 8, 8)",
+     "reads": 1.477818944883439,
+     "error": 0.002836158562575822
+    },
+    {
+     "vector": "(1, 3, 3)",
+     "reads": 1.8403554214892293,
+     "error": 0.001639398013049608
+    }
+   ],
+   "share_of_dearer": 0.4839016007958756,
+   "tuned_reads_same_error": 2.5382652224796933,
+   "entities": {
+    "ratio": [
+     4.551979219038042,
+     15.74098349443735
+    ],
+    "difference": [
+     0.001410806934175703,
+     0.002504765816265111
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 18,
+    "reads": 100845,
+    "calls": 33615,
+    "rounds": 33615,
+    "optimistic": 17,
+    "reused": 27383,
+    "wrong_reused": 18,
+    "stale": 159204,
+    "left_envelope": 2764,
+    "left_box": 177,
+    "any_left": 101,
+    "reused_any_left": 18,
+    "reused_left": 34,
+    "read_outside": 143,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 1366,
+    "reused_any_env": 635,
+    "reused_env": 1230
+   }
+  },
+  {
+   "policy": "once|0.02",
+   "reads": 1.2629266533328962,
+   "error": 0.00031148562247942555,
+   "wrong": 19,
+   "decisions": 60998,
+   "tuned": 0.00633402856822143,
+   "one_ttl": 0.013723640697260116,
+   "neighbours": [
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    },
+    {
+     "vector": "(1, 8, 8)",
+     "reads": 1.477818944883439,
+     "error": 0.002836158562575822
+    }
+   ],
+   "share_of_dearer": 0.506103993971364,
+   "tuned_reads_same_error": 2.5293857075273793,
+   "phases": {
+    "independent": 0.006369910991284572,
+    "independent_ratio": [
+     12.729931327819303,
+     39.88604460506281
+    ],
+    "other_seeds": {
+     "common": [
+      0.006371290091907879,
+      0.0063991276470077825,
+      0.00684396809542814,
+      0.0066965049126141065,
+      0.006224247789545011,
+      0.0065099364564184595,
+      0.006614500973177225,
+      0.006636790113312356,
+      0.00607944530796911
+     ],
+     "independent": [
+      0.006929296117685862,
+      0.006902334246053188,
+      0.006858294762507468,
+      0.006507653961594839,
+      0.006641222635318841,
+      0.006899646896145448,
+      0.006456886880818699,
+      0.0068379218871476785,
+      0.0066836884917336635
+     ]
+    }
+   },
+   "entities": {
+    "ratio": [
+     12.554543662424846,
+     39.213823040918015
+    ],
+    "difference": [
+     0.005188842791421016,
+     0.006884517426266284
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 19,
+    "reads": 77036,
+    "calls": 39477,
+    "rounds": 39477,
+    "optimistic": 18,
+    "reused": 21521,
+    "wrong_reused": 14,
+    "stale": 159204,
+    "left_envelope": 3218,
+    "left_box": 217,
+    "any_left": 141,
+    "reused_any_left": 15,
+    "reused_left": 31,
+    "read_outside": 102,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 1850,
+    "reused_any_env": 659,
+    "reused_env": 1145
+   }
+  },
+  {
+   "policy": "adaptive|0.02",
+   "reads": 1.2331879733761764,
+   "error": 0.00047542542378438635,
+   "wrong": 29,
+   "decisions": 60998,
+   "tuned": 0.006818094496680472,
+   "one_ttl": 0.014178505280767879,
+   "neighbours": [
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    },
+    {
+     "vector": "(1, 8, 8)",
+     "reads": 1.477818944883439,
+     "error": 0.002836158562575822
+    }
+   ],
+   "share_of_dearer": 0.4377543330821402,
+   "tuned_reads_same_error": 2.4405905580042435,
+   "entities": {
+    "ratio": [
+     9.127300322519444,
+     26.566280971104035
+    ],
+    "difference": [
+     0.005453101837493667,
+     0.007247992830360253
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 29,
+    "reads": 75222,
+    "calls": 39480,
+    "rounds": 59362,
+    "optimistic": 29,
+    "reused": 21518,
+    "wrong_reused": 13,
+    "stale": 159204,
+    "left_envelope": 3294,
+    "left_box": 255,
+    "any_left": 160,
+    "reused_any_left": 14,
+    "reused_left": 28,
+    "read_outside": 44,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 1895,
+    "reused_any_env": 657,
+    "reused_env": 1141
+   }
+  },
+  {
+   "policy": "single|0.02",
+   "reads": 1.2338929145217876,
+   "error": 0.001606610052788616,
+   "wrong": 98,
+   "decisions": 60998,
+   "tuned": 0.0068066199460058655,
+   "one_ttl": 0.014167575960680882,
+   "neighbours": [
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    },
+    {
+     "vector": "(1, 8, 8)",
+     "reads": 1.477818944883439,
+     "error": 0.002836158562575822
+    }
+   ],
+   "share_of_dearer": 0.4393745290128107,
+   "tuned_reads_same_error": 1.856436094443898,
+   "entities": {
+    "ratio": [
+     3.151397062522006,
+     6.008391062657018
+    ],
+    "difference": [
+     0.004312541370739228,
+     0.006063460310927087
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 98,
+    "reads": 75265,
+    "calls": 39157,
+    "rounds": 39157,
+    "optimistic": 19,
+    "reused": 21841,
+    "wrong_reused": 79,
+    "stale": 159204,
+    "left_envelope": 3292,
+    "left_box": 224,
+    "any_left": 151,
+    "reused_any_left": 36,
+    "reused_left": 51,
+    "read_outside": 67,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 1895,
+    "reused_any_env": 707,
+    "reused_env": 1245
+   }
+  },
+  {
+   "policy": "column|0.02",
+   "reads": 1.2633692907964196,
+   "error": 0.00031148562247942555,
+   "wrong": 19,
+   "decisions": 60998,
+   "tuned": 0.0063268236177978394,
+   "one_ttl": 0.013717924717327893,
+   "neighbours": [
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    },
+    {
+     "vector": "(1, 8, 8)",
+     "reads": 1.477818944883439,
+     "error": 0.002836158562575822
+    }
+   ],
+   "share_of_dearer": 0.5071213262999245,
+   "tuned_reads_same_error": 2.5293857075273793,
+   "entities": {
+    "ratio": [
+     12.544668842049559,
+     39.14906009361318
+    ],
+    "difference": [
+     0.005182421803783655,
+     0.006879109367566387
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 19,
+    "reads": 77063,
+    "calls": 39486,
+    "rounds": 39486,
+    "optimistic": 18,
+    "reused": 21512,
+    "wrong_reused": 13,
+    "stale": 159204,
+    "left_envelope": 3211,
+    "left_box": 213,
+    "any_left": 138,
+    "reused_any_left": 13,
+    "reused_left": 26,
+    "read_outside": 113,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 1845,
+    "reused_any_env": 657,
+    "reused_env": 1140
+   }
+  },
+  {
+   "policy": "all|0.01",
+   "reads": 1.968507164169317,
+   "error": 0.00022951572182694515,
+   "wrong": 14,
+   "decisions": 60998,
+   "tuned": 0.0013781008485455777,
+   "one_ttl": 0.006438733225418858,
+   "neighbours": [
+    {
+     "vector": "(1, 3, 3)",
+     "reads": 1.8403554214892293,
+     "error": 0.001639398013049608
+    },
+    {
+     "vector": "(1, 2, 2)",
+     "reads": 2.129807534673268,
+     "error": 0.0010492147283517493
+    }
+   ],
+   "share_of_dearer": 0.4427390122338015,
+   "tuned_reads_same_error": 2.593910182847525,
+   "entities": {
+    "ratio": [
+     3.6408776176536803,
+     12.132670840888489
+    ],
+    "difference": [
+     0.0008013790355985682,
+     0.0014852286894385244
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 14,
+    "reads": 120075,
+    "calls": 40025,
+    "rounds": 40025,
+    "optimistic": 14,
+    "reused": 20973,
+    "wrong_reused": 14,
+    "stale": 159204,
+    "left_envelope": 1426,
+    "left_box": 112,
+    "any_left": 65,
+    "reused_any_left": 14,
+    "reused_left": 23,
+    "read_outside": 89,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 699,
+    "reused_any_env": 205,
+    "reused_env": 399
+   }
+  },
+  {
+   "policy": "once|0.01",
+   "reads": 1.4802944358831438,
+   "error": 0.00022951572182694515,
+   "wrong": 14,
+   "decisions": 60998,
+   "tuned": 0.0028279867780511563,
+   "one_ttl": 0.01091667114461759,
+   "neighbours": [
+    {
+     "vector": "(1, 8, 8)",
+     "reads": 1.477818944883439,
+     "error": 0.002836158562575822
+    },
+    {
+     "vector": "(1, 3, 3)",
+     "reads": 1.8403554214892293,
+     "error": 0.001639398013049608
+    }
+   ],
+   "share_of_dearer": 0.0068282535950076615,
+   "tuned_reads_same_error": 2.593910182847525,
+   "phases": {
+    "independent": 0.002856283586460154,
+    "independent_ratio": [
+     7.182690799755564,
+     26.83965233028623
+    ],
+    "other_seeds": {
+     "common": [
+      0.002858157265232624,
+      0.0029441679981402967,
+      0.0030689467089434572,
+      0.0028740505054087196,
+      0.002697107924314573,
+      0.0028755072259822956,
+      0.003139170044933695,
+      0.0030405965553147625,
+      0.002567192649162816
+     ],
+     "independent": [
+      0.0032612508432027284,
+      0.0034202035308862734,
+      0.0034378609492999907,
+      0.0031157124614872474,
+      0.0031936427559534552,
+      0.0033362957225237647,
+      0.002987068014716688,
+      0.0032286497339353453,
+      0.0030118684008975495
+     ]
+    }
+   },
+   "entities": {
+    "ratio": [
+     6.976627294203163,
+     26.188478308402676
+    ],
+    "difference": [
+     0.0018947457719862629,
+     0.0033899263786026216
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 14,
+    "reads": 90295,
+    "calls": 45506,
+    "rounds": 45506,
+    "optimistic": 14,
+    "reused": 15492,
+    "wrong_reused": 8,
+    "stale": 159204,
+    "left_envelope": 1567,
+    "left_box": 130,
+    "any_left": 86,
+    "reused_any_left": 8,
+    "reused_left": 14,
+    "read_outside": 65,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 890,
+    "reused_any_env": 187,
+    "reused_env": 327
+   }
+  },
+  {
+   "policy": "adaptive|0.01",
+   "reads": 1.4527525492639104,
+   "error": 0.00029509164234892946,
+   "wrong": 18,
+   "decisions": 60998,
+   "tuned": 0.0032441722365636255,
+   "one_ttl": 0.011272332118178149,
+   "neighbours": [
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    },
+    {
+     "vector": "(1, 8, 8)",
+     "reads": 1.477818944883439,
+     "error": 0.002836158562575822
+    }
+   ],
+   "share_of_dearer": 0.942388847023361,
+   "tuned_reads_same_error": 2.5382652224796933,
+   "entities": {
+    "ratio": [
+     6.551858644228255,
+     21.04824971920631
+    ],
+    "difference": [
+     0.002188812222469197,
+     0.003723473322569999
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 18,
+    "reads": 88615,
+    "calls": 45504,
+    "rounds": 72755,
+    "optimistic": 18,
+    "reused": 15494,
+    "wrong_reused": 8,
+    "stale": 159204,
+    "left_envelope": 1593,
+    "left_box": 139,
+    "any_left": 93,
+    "reused_any_left": 8,
+    "reused_left": 14,
+    "read_outside": 21,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 920,
+    "reused_any_env": 187,
+    "reused_env": 327
+   }
+  },
+  {
+   "policy": "single|0.01",
+   "reads": 1.4542116134955245,
+   "error": 0.001623004032919112,
+   "wrong": 99,
+   "decisions": 60998,
+   "tuned": 0.003220422585167345,
+   "one_ttl": 0.011253490554697857,
+   "neighbours": [
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    },
+    {
+     "vector": "(1, 8, 8)",
+     "reads": 1.477818944883439,
+     "error": 0.002836158562575822
+    }
+   ],
+   "share_of_dearer": 0.945742275810098,
+   "tuned_reads_same_error": 1.8483957579665637,
+   "entities": {
+    "ratio": [
+     1.4218818302339737,
+     2.796192580039947
+    ],
+    "difference": [
+     0.0008292165373086624,
+     0.002333870588608132
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 99,
+    "reads": 88704,
+    "calls": 45166,
+    "rounds": 45166,
+    "optimistic": 16,
+    "reused": 15832,
+    "wrong_reused": 79,
+    "stale": 159204,
+    "left_envelope": 1604,
+    "left_box": 129,
+    "any_left": 85,
+    "reused_any_left": 12,
+    "reused_left": 18,
+    "read_outside": 42,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 918,
+    "reused_any_env": 217,
+    "reused_env": 387
+   }
+  },
+  {
+   "policy": "column|0.01",
+   "reads": 1.4803436178235352,
+   "error": 0.00022951572182694515,
+   "wrong": 14,
+   "decisions": 60998,
+   "tuned": 0.0028278244247162292,
+   "one_ttl": 0.010916036035736234,
+   "neighbours": [
+    {
+     "vector": "(1, 8, 8)",
+     "reads": 1.477818944883439,
+     "error": 0.002836158562575822
+    },
+    {
+     "vector": "(1, 3, 3)",
+     "reads": 1.8403554214892293,
+     "error": 0.001639398013049608
+    }
+   ],
+   "share_of_dearer": 0.006963914262457861,
+   "tuned_reads_same_error": 2.593910182847525,
+   "entities": {
+    "ratio": [
+     6.975769580228967,
+     26.185584380506498
+    ],
+    "difference": [
+     0.0018946350166613461,
+     0.0033891456234964616
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 14,
+    "reads": 90298,
+    "calls": 45507,
+    "rounds": 45507,
+    "optimistic": 14,
+    "reused": 15491,
+    "wrong_reused": 8,
+    "stale": 159204,
+    "left_envelope": 1567,
+    "left_box": 130,
+    "any_left": 86,
+    "reused_any_left": 8,
+    "reused_left": 14,
+    "read_outside": 66,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 890,
+    "reused_any_env": 187,
+    "reused_env": 327
+   }
+  },
+  {
+   "policy": "all|0.002",
+   "reads": 2.62887307780583,
+   "error": 0.0,
+   "wrong": 0,
+   "decisions": 60998,
+   "tuned": 0.00020975523108185954,
+   "one_ttl": 0.002316629996615205,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    },
+    {
+     "vector": "(1, 1, 1)",
+     "reads": 3.0,
+     "error": 0.0
+    }
+   ],
+   "share_of_dearer": 0.14702336096458207,
+   "entities": {
+    "ratio": [
+     Infinity,
+     Infinity
+    ],
+    "difference": [
+     0.00011127956572380872,
+     0.0003305052489325874
+    ],
+    "outside_range": 0,
+    "zero_errors": 2000,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 160356,
+    "calls": 53452,
+    "rounds": 53452,
+    "optimistic": 0,
+    "reused": 7546,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 308,
+    "left_box": 26,
+    "any_left": 13,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 26,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 158,
+    "reused_any_env": 10,
+    "reused_env": 17
+   }
+  },
+  {
+   "policy": "once|0.002",
+   "reads": 2.1554313256172333,
+   "error": 3.2787960260992165e-05,
+   "wrong": 2,
+   "decisions": 60998,
+   "tuned": 0.0010019062974454078,
+   "one_ttl": 0.0052719245311257865,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 2)",
+     "reads": 2.129807534673268,
+     "error": 0.0010492147283517493
+    },
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    }
+   ],
+   "share_of_dearer": 0.05889223813112285,
+   "tuned_reads_same_error": 2.9419871689782178,
+   "phases": {
+    "independent": 0.0010838748349425284,
+    "independent_ratio": [
+     8.916971237883363,
+     Infinity
+    ],
+    "other_seeds": {
+     "common": [
+      0.0010032599979904664,
+      0.0008492395118279531,
+      0.0010039084479941279,
+      0.0008462722230750345,
+      0.0009894182966182713,
+      0.0009474833652309669,
+      0.0010403539040831358,
+      0.00117440804039212,
+      0.0008911849090384753
+     ],
+     "independent": [
+      0.0013065604682450593,
+      0.0011876199783421425,
+      0.001247639071059057,
+      0.0010048033328571657,
+      0.0012069823554302615,
+      0.001135310840998262,
+      0.0011266582375132513,
+      0.0010803322760632248,
+      0.0010596574741988502
+     ]
+    }
+   },
+   "entities": {
+    "ratio": [
+     8.734678201302053,
+     Infinity
+    ],
+    "difference": [
+     0.0007123974634401144,
+     0.0012340079068618893
+    ],
+    "outside_range": 0,
+    "zero_errors": 730,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 2,
+    "reads": 131477,
+    "calls": 56584,
+    "rounds": 56584,
+    "optimistic": 2,
+    "reused": 4414,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 310,
+    "left_box": 34,
+    "any_left": 18,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 22,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 171,
+    "reused_any_env": 3,
+    "reused_env": 6
+   }
+  },
+  {
+   "policy": "adaptive|0.002",
+   "reads": 2.1295616249713105,
+   "error": 4.918194039148825e-05,
+   "wrong": 3,
+   "decisions": 60998,
+   "tuned": 0.0010497161301001898,
+   "one_ttl": 0.005433407088536282,
+   "neighbours": [
+    {
+     "vector": "(1, 3, 3)",
+     "reads": 1.8403554214892293,
+     "error": 0.001639398013049608
+    },
+    {
+     "vector": "(1, 2, 2)",
+     "reads": 2.129807534673268,
+     "error": 0.0010492147283517493
+    }
+   ],
+   "share_of_dearer": 0.999150430448573,
+   "tuned_reads_same_error": 2.912980753467327,
+   "entities": {
+    "ratio": [
+     7.612582562747689,
+     Infinity
+    ],
+    "difference": [
+     0.0007279065936813603,
+     0.0012766961771883138
+    ],
+    "outside_range": 0,
+    "zero_errors": 256,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 3,
+    "reads": 129899,
+    "calls": 56584,
+    "rounds": 114039,
+    "optimistic": 3,
+    "reused": 4414,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 315,
+    "left_box": 36,
+    "any_left": 19,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 6,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 177,
+    "reused_any_env": 3,
+    "reused_env": 6
+   }
+  },
+  {
+   "policy": "single|0.002",
+   "reads": 2.1301518082560085,
+   "error": 0.001393488311092167,
+   "wrong": 85,
+   "decisions": 60998,
+   "tuned": 0.0010485791064393797,
+   "one_ttl": 0.005429723075819692,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 2)",
+     "reads": 2.129807534673268,
+     "error": 0.0010492147283517493
+    },
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    }
+   ],
+   "share_of_dearer": 0.0007912584777697869,
+   "tuned_reads_same_error": 1.9609604686492452,
+   "entities": {
+    "ratio": [
+     0.5181491232598557,
+     1.137140575079872
+    ],
+    "difference": [
+     -0.0009058829632276363,
+     0.0001370870535295748
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 85,
+    "reads": 129935,
+    "calls": 56230,
+    "rounds": 56230,
+    "optimistic": 2,
+    "reused": 4768,
+    "wrong_reused": 71,
+    "stale": 159204,
+    "left_envelope": 314,
+    "left_box": 36,
+    "any_left": 19,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 17,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 173,
+    "reused_any_env": 7,
+    "reused_env": 16
+   }
+  },
+  {
+   "policy": "column|0.002",
+   "reads": 2.1554313256172333,
+   "error": 3.2787960260992165e-05,
+   "wrong": 2,
+   "decisions": 60998,
+   "tuned": 0.0010019062974454078,
+   "one_ttl": 0.0052719245311257865,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 2)",
+     "reads": 2.129807534673268,
+     "error": 0.0010492147283517493
+    },
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    }
+   ],
+   "share_of_dearer": 0.05889223813112285,
+   "tuned_reads_same_error": 2.9419871689782178,
+   "entities": {
+    "ratio": [
+     8.734678201302053,
+     Infinity
+    ],
+    "difference": [
+     0.0007123974634401144,
+     0.0012340079068618893
+    ],
+    "outside_range": 0,
+    "zero_errors": 730,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 2,
+    "reads": 131477,
+    "calls": 56584,
+    "rounds": 56584,
+    "optimistic": 2,
+    "reused": 4414,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 310,
+    "left_box": 34,
+    "any_left": 18,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 22,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 171,
+    "reused_any_env": 3,
+    "reused_env": 6
+   }
+  },
+  {
+   "policy": "all|0",
+   "reads": 2.997885176563166,
+   "error": 0.0,
+   "wrong": 0,
+   "decisions": 60998,
+   "tuned": 1.1952656952716697e-06,
+   "one_ttl": 1.3201045567777861e-05,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    },
+    {
+     "vector": "(1, 1, 1)",
+     "reads": 3.0,
+     "error": 0.0
+    }
+   ],
+   "share_of_dearer": 0.995139412207988,
+   "entities": {
+    "ratio": [
+     Infinity,
+     Infinity
+    ],
+    "difference": [
+     5.754359287472935e-07,
+     2.055549086067637e-06
+    ],
+    "outside_range": 0,
+    "zero_errors": 2000,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 182865,
+    "calls": 60955,
+    "rounds": 60955,
+    "optimistic": 0,
+    "reused": 43,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 47,
+    "left_box": 5,
+    "any_left": 4,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 5,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 30,
+    "reused_any_env": 0,
+    "reused_env": 0
+   }
+  },
+  {
+   "policy": "once|0",
+   "reads": 2.7823043378471426,
+   "error": 0.0,
+   "wrong": 0,
+   "decisions": 60998,
+   "tuned": 0.00012303824160862326,
+   "one_ttl": 0.0013588890239885727,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    },
+    {
+     "vector": "(1, 1, 1)",
+     "reads": 3.0,
+     "error": 0.0
+    }
+   ],
+   "share_of_dearer": 0.4996608892238133,
+   "phases": {
+    "independent": 0.00016431721489440878,
+    "independent_ratio": [
+     Infinity,
+     Infinity
+    ],
+    "other_seeds": {
+     "common": [
+      0.00014749028601142108,
+      0.00010692321323814217,
+      0.00013132986179193563,
+      0.00011480108746948939,
+      0.00013141409524413192,
+      0.000172461479749887,
+      0.00015623697140229243,
+      0.00015575454062751517,
+      0.00010657290935745232
+     ],
+     "independent": [
+      0.00010657692279834093,
+      0.00010673770868172084,
+      0.00016427381689771916,
+      0.0001309940050562512,
+      9.818642207901559e-05,
+      0.00015601891972782204,
+      0.0001559013071842106,
+      0.0001642862139860067,
+      0.00015546183495844136
+     ]
+    }
+   },
+   "entities": {
+    "ratio": [
+     Infinity,
+     Infinity
+    ],
+    "difference": [
+     6.536967940392852e-05,
+     0.00019364842553707263
+    ],
+    "outside_range": 0,
+    "zero_errors": 2000,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 169715,
+    "calls": 60967,
+    "rounds": 60967,
+    "optimistic": 0,
+    "reused": 31,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 50,
+    "left_box": 6,
+    "any_left": 5,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 2,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 32,
+    "reused_any_env": 0,
+    "reused_env": 0
+   }
+  },
+  {
+   "policy": "adaptive|0",
+   "reads": 2.759123249942621,
+   "error": 0.0,
+   "wrong": 0,
+   "decisions": 60998,
+   "tuned": 0.00013613983612888788,
+   "one_ttl": 0.0015035888568012733,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    },
+    {
+     "vector": "(1, 1, 1)",
+     "reads": 3.0,
+     "error": 0.0
+    }
+   ],
+   "share_of_dearer": 0.44638281838733984,
+   "entities": {
+    "ratio": [
+     Infinity,
+     Infinity
+    ],
+    "difference": [
+     7.226380567667287e-05,
+     0.00021453844203066252
+    ],
+    "outside_range": 0,
+    "zero_errors": 2000,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 168301,
+    "calls": 60967,
+    "rounds": 152441,
+    "optimistic": 0,
+    "reused": 31,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 55,
+    "left_box": 7,
+    "any_left": 5,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 0,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 36,
+    "reused_any_env": 0,
+    "reused_env": 0
+   }
+  },
+  {
+   "policy": "single|0",
+   "reads": 2.7571067903865702,
+   "error": 0.0013607003508311747,
+   "wrong": 83,
+   "decisions": 60998,
+   "tuned": 0.00013727950807089094,
+   "one_ttl": 0.0015161759002496186,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    },
+    {
+     "vector": "(1, 1, 1)",
+     "reads": 3.0,
+     "error": 0.0
+    }
+   ],
+   "share_of_dearer": 0.44174830444611957,
+   "tuned_reads_same_error": 1.9770411416039142,
+   "entities": {
+    "ratio": [
+     0.057671843812990946,
+     0.165218980681544
+    ],
+    "difference": [
+     -0.0017735034696515755,
+     -0.000756767149783083
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 83,
+    "reads": 168178,
+    "calls": 60606,
+    "rounds": 60606,
+    "optimistic": 0,
+    "reused": 392,
+    "wrong_reused": 71,
+    "stale": 159204,
+    "left_envelope": 52,
+    "left_box": 6,
+    "any_left": 5,
+    "reused_any_left": 1,
+    "reused_left": 1,
+    "read_outside": 2,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 34,
+    "reused_any_env": 1,
+    "reused_env": 1
+   }
+  },
+  {
+   "policy": "column|0",
+   "reads": 2.7823043378471426,
+   "error": 0.0,
+   "wrong": 0,
+   "decisions": 60998,
+   "tuned": 0.00012303824160862326,
+   "one_ttl": 0.0013588890239885727,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    },
+    {
+     "vector": "(1, 1, 1)",
+     "reads": 3.0,
+     "error": 0.0
+    }
+   ],
+   "share_of_dearer": 0.4996608892238133,
+   "entities": {
+    "ratio": [
+     Infinity,
+     Infinity
+    ],
+    "difference": [
+     6.536967940392852e-05,
+     0.00019364842553707263
+    ],
+    "outside_range": 0,
+    "zero_errors": 2000,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 169715,
+    "calls": 60967,
+    "rounds": 60967,
+    "optimistic": 0,
+    "reused": 31,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 50,
+    "left_box": 6,
+    "any_left": 5,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 2,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 32,
+    "reused_any_env": 0,
+    "reused_env": 0
+   }
+  },
+  {
+   "policy": "distance|0.01",
+   "reads": 0.453801763992262,
+   "error": 0.01121348240925932,
+   "wrong": 684,
+   "decisions": 60998,
+   "tuned": NaN,
+   "one_ttl": NaN,
+   "tuned_reads_same_error": 1.004484055127198,
+   "counts": {
+    "decisions": 60998,
+    "wrong": 684,
+    "reads": 27681,
+    "calls": 11373,
+    "rounds": 11373,
+    "optimistic": 503,
+    "reused": 49625,
+    "wrong_reused": 583,
+    "stale": 159204,
+    "left_envelope": 80376,
+    "left_box": 2704,
+    "any_left": 1634,
+    "reused_any_left": 715,
+    "reused_left": 1238,
+    "read_outside": 333,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 44431,
+    "reused_any_env": 41432,
+    "reused_env": 74930
+   }
+  },
+  {
+   "policy": "distance|0.02",
+   "reads": 0.5586412669267845,
+   "error": 0.004918194039148825,
+   "wrong": 300,
+   "decisions": 60998,
+   "tuned": NaN,
+   "one_ttl": NaN,
+   "tuned_reads_same_error": 1.3499087098180511,
+   "counts": {
+    "decisions": 60998,
+    "wrong": 300,
+    "reads": 34076,
+    "calls": 16657,
+    "rounds": 16657,
+    "optimistic": 195,
+    "reused": 44341,
+    "wrong_reused": 195,
+    "stale": 159204,
+    "left_envelope": 47680,
+    "left_box": 1890,
+    "any_left": 1302,
+    "reused_any_left": 219,
+    "reused_left": 358,
+    "read_outside": 359,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 33940,
+    "reused_any_env": 28135,
+    "reused_env": 40019
+   }
+  },
+  {
+   "policy": "distance|0.05",
+   "reads": 0.9821797435981507,
+   "error": 0.0009508508475687727,
+   "wrong": 58,
+   "decisions": 60998,
+   "tuned": 0.011968918425025652,
+   "one_ttl": 0.01863093265296013,
+   "neighbours": [
+    {
+     "vector": "(3, 8, 8)",
+     "reads": 0.8979966556280534,
+     "error": 0.014820158037968458
+    },
+    {
+     "vector": "(2, 8, 8)",
+     "reads": 1.0427227122200728,
+     "error": 0.00991835797895013
+    }
+   ],
+   "share_of_dearer": 0.5816719528772084,
+   "tuned_reads_same_error": 2.1830846243871496,
+   "entities": {
+    "ratio": [
+     9.15400875122311,
+     18.991051805337513
+    ],
+    "difference": [
+     0.009945021757033759,
+     0.012153968352520843
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 58,
+    "reads": 59911,
+    "calls": 33560,
+    "rounds": 33560,
+    "optimistic": 32,
+    "reused": 27438,
+    "wrong_reused": 19,
+    "stale": 159204,
+    "left_envelope": 19298,
+    "left_box": 947,
+    "any_left": 839,
+    "reused_any_left": 19,
+    "reused_left": 32,
+    "read_outside": 224,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 15791,
+    "reused_any_env": 8879,
+    "reused_env": 11783
+   }
+  },
+  {
+   "policy": "distance|0.1",
+   "reads": 1.5645594937538936,
+   "error": 0.0004426374635233942,
+   "wrong": 27,
+   "decisions": 60998,
+   "tuned": 0.002549821397542667,
+   "one_ttl": 0.009828517927890645,
+   "neighbours": [
+    {
+     "vector": "(1, 8, 8)",
+     "reads": 1.477818944883439,
+     "error": 0.002836158562575822
+    },
+    {
+     "vector": "(1, 3, 3)",
+     "reads": 1.8403554214892293,
+     "error": 0.001639398013049608
+    }
+   ],
+   "share_of_dearer": 0.23926019716016977,
+   "tuned_reads_same_error": 2.458349587908871,
+   "entities": {
+    "ratio": [
+     3.747517047004274,
+     9.835507557929036
+    ],
+    "difference": [
+     0.0015172568265294875,
+     0.0027203849666043896
+    ],
+    "outside_range": 0,
+    "zero_errors": 0,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 27,
+    "reads": 95435,
+    "calls": 48984,
+    "rounds": 48984,
+    "optimistic": 14,
+    "reused": 12014,
+    "wrong_reused": 4,
+    "stale": 159204,
+    "left_envelope": 7750,
+    "left_box": 526,
+    "any_left": 516,
+    "reused_any_left": 4,
+    "reused_left": 6,
+    "read_outside": 133,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 6323,
+    "reused_any_env": 2457,
+    "reused_env": 3679
+   }
+  },
+  {
+   "policy": "distance|0.2",
+   "reads": 2.08360929866553,
+   "error": 8.196990065248041e-05,
+   "wrong": 5,
+   "decisions": 60998,
+   "tuned": 0.00114341140349213,
+   "one_ttl": 0.005720248411997383,
+   "neighbours": [
+    {
+     "vector": "(1, 3, 3)",
+     "reads": 1.8403554214892293,
+     "error": 0.001639398013049608
+    },
+    {
+     "vector": "(1, 2, 2)",
+     "reads": 2.129807534673268,
+     "error": 0.0010492147283517493
+    }
+   ],
+   "share_of_dearer": 0.8403942002718628,
+   "tuned_reads_same_error": 2.8549679224455446,
+   "entities": {
+    "ratio": [
+     6.272636703271823,
+     81.27854496463456
+    ],
+    "difference": [
+     0.0007986815757122608,
+     0.0013305391390010712
+    ],
+    "outside_range": 0,
+    "zero_errors": 42,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 5,
+    "reads": 127096,
+    "calls": 56866,
+    "rounds": 56866,
+    "optimistic": 2,
+    "reused": 4132,
+    "wrong_reused": 1,
+    "stale": 159204,
+    "left_envelope": 2944,
+    "left_box": 157,
+    "any_left": 157,
+    "reused_any_left": 1,
+    "reused_left": 1,
+    "read_outside": 69,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 2247,
+    "reused_any_env": 750,
+    "reused_env": 1342
+   }
+  },
+  {
+   "policy": "distance|0.5",
+   "reads": 2.6772845011311848,
+   "error": 0.0,
+   "wrong": 0,
+   "decisions": 60998,
+   "tuned": 0.00018239383884823768,
+   "one_ttl": 0.0020144386201683146,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    },
+    {
+     "vector": "(1, 1, 1)",
+     "reads": 3.0,
+     "error": 0.0
+    }
+   ],
+   "share_of_dearer": 0.2582893745290132,
+   "entities": {
+    "ratio": [
+     Infinity,
+     Infinity
+    ],
+    "difference": [
+     9.682091608140511e-05,
+     0.0002885406797539621
+    ],
+    "outside_range": 0,
+    "zero_errors": 2000,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 163309,
+    "calls": 60207,
+    "rounds": 60207,
+    "optimistic": 0,
+    "reused": 791,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 819,
+    "left_box": 10,
+    "any_left": 10,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 8,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 569,
+    "reused_any_env": 215,
+    "reused_env": 414
+   }
+  },
+  {
+   "policy": "distance|1",
+   "reads": 2.923899144234237,
+   "error": 0.0,
+   "wrong": 0,
+   "decisions": 60998,
+   "tuned": 4.3011033778690455e-05,
+   "one_ttl": 0.00047503297306687037,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    },
+    {
+     "vector": "(1, 1, 1)",
+     "reads": 3.0,
+     "error": 0.0
+    }
+   ],
+   "share_of_dearer": 0.8250941974378293,
+   "entities": {
+    "ratio": [
+     Infinity,
+     Infinity
+    ],
+    "difference": [
+     2.2869240512290616e-05,
+     6.827178935460663e-05
+    ],
+    "outside_range": 0,
+    "zero_errors": 2000,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 178352,
+    "calls": 60657,
+    "rounds": 60657,
+    "optimistic": 0,
+    "reused": 341,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 328,
+    "left_box": 0,
+    "any_left": 0,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 0,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 204,
+    "reused_any_env": 85,
+    "reused_env": 164
+   }
+  },
+  {
+   "policy": "distance|2",
+   "reads": 2.980245253942752,
+   "error": 0.0,
+   "wrong": 0,
+   "decisions": 60998,
+   "tuned": 1.1165078781413622e-05,
+   "one_ttl": 0.00012331209231916836,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    },
+    {
+     "vector": "(1, 1, 1)",
+     "reads": 3.0,
+     "error": 0.0
+    }
+   ],
+   "share_of_dearer": 0.9545968349660888,
+   "entities": {
+    "ratio": [
+     Infinity,
+     Infinity
+    ],
+    "difference": [
+     5.786240733225443e-06,
+     1.8582645912767153e-05
+    ],
+    "outside_range": 0,
+    "zero_errors": 2000,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 181789,
+    "calls": 60792,
+    "rounds": 60792,
+    "optimistic": 0,
+    "reused": 206,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 163,
+    "left_box": 0,
+    "any_left": 0,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 0,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 103,
+    "reused_any_env": 34,
+    "reused_env": 63
+   }
+  },
+  {
+   "policy": "distance|3",
+   "reads": 2.9885733958490444,
+   "error": 0.0,
+   "wrong": 0,
+   "decisions": 60998,
+   "tuned": 6.458141004684828e-06,
+   "one_ttl": 7.132657954062906e-05,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    },
+    {
+     "vector": "(1, 1, 1)",
+     "reads": 3.0,
+     "error": 0.0
+    }
+   ],
+   "share_of_dearer": 0.9737377543330824,
+   "entities": {
+    "ratio": [
+     Infinity,
+     Infinity
+    ],
+    "difference": [
+     3.1966471781350876e-06,
+     1.0852460161966051e-05
+    ],
+    "outside_range": 0,
+    "zero_errors": 2000,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 182297,
+    "calls": 60873,
+    "rounds": 60873,
+    "optimistic": 0,
+    "reused": 125,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 114,
+    "left_box": 0,
+    "any_left": 0,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 0,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 75,
+    "reused_any_env": 17,
+    "reused_env": 32
+   }
+  },
+  {
+   "policy": "distance|4",
+   "reads": 2.9920325256565787,
+   "error": 0.0,
+   "wrong": 0,
+   "decisions": 60998,
+   "tuned": 4.503094014744524e-06,
+   "one_ttl": 4.9734171673955496e-05,
+   "neighbours": [
+    {
+     "vector": "(1, 2, 1)",
+     "reads": 2.564903767336634,
+     "error": 0.0002459097019574412
+    },
+    {
+     "vector": "(1, 1, 1)",
+     "reads": 3.0,
+     "error": 0.0
+    }
+   ],
+   "share_of_dearer": 0.9816880180859077,
+   "entities": {
+    "ratio": [
+     Infinity,
+     Infinity
+    ],
+    "difference": [
+     2.1686815738677586e-06,
+     7.720358233638902e-06
+    ],
+    "outside_range": 0,
+    "zero_errors": 2000,
+    "draws": 2000
+   },
+   "counts": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 182508,
+    "calls": 60923,
+    "rounds": 60923,
+    "optimistic": 0,
+    "reused": 75,
+    "wrong_reused": 0,
+    "stale": 159204,
+    "left_envelope": 101,
+    "left_box": 0,
+    "any_left": 0,
+    "reused_any_left": 0,
+    "reused_left": 0,
+    "read_outside": 0,
+    "reopened": 0,
+    "extra_reads": 0,
+    "no_cached": 0,
+    "initial": 0,
+    "reports": 0,
+    "polls": 0,
+    "installs": 0,
+    "any_env": 64,
+    "reused_any_env": 14,
+    "reused_env": 26
+   }
+  }
+ ],
+ "push": {
+  "decisions": 60998,
+  "wrong": 0,
+  "reads": 25925,
+  "calls": 0,
+  "rounds": 0,
+  "optimistic": 0,
+  "reused": 0,
+  "wrong_reused": 0,
+  "stale": 0,
+  "left_envelope": 0,
+  "left_box": 0,
+  "any_left": 0,
+  "reused_any_left": 0,
+  "reused_left": 0,
+  "read_outside": 0,
+  "reopened": 0,
+  "extra_reads": 0,
+  "no_cached": 0,
+  "initial": 23790,
+  "reports": 1729,
+  "polls": 406,
+  "installs": 25925,
+  "any_env": 0,
+  "reused_any_env": 0,
+  "reused_env": 0
+ },
+ "tuned": [
+  {
+   "vector": "(8, 8, 8)",
+   "calls": 0.2389094724417194,
+   "optimistic": 1185
+  },
+  {
+   "vector": "(6, 8, 8)",
+   "calls": 0.3524377848454048,
+   "optimistic": 996
+  },
+  {
+   "vector": "(3, 8, 8)",
+   "calls": 0.4872946653988655,
+   "optimistic": 615
+  },
+  {
+   "vector": "(2, 8, 8)",
+   "calls": 0.6260533132233844,
+   "optimistic": 367
+  },
+  {
+   "vector": "(1, 8, 8)",
+   "calls": 1.0,
+   "optimistic": 44
+  },
+  {
+   "vector": "(1, 3, 3)",
+   "calls": 1.0,
+   "optimistic": 25
+  },
+  {
+   "vector": "(1, 2, 2)",
+   "calls": 1.0,
+   "optimistic": 19
+  },
+  {
+   "vector": "(1, 2, 1)",
+   "calls": 1.0,
+   "optimistic": 0
+  },
+  {
+   "vector": "(1, 1, 1)",
+   "calls": 1.0,
+   "optimistic": 0
+  }
+ ]
+}

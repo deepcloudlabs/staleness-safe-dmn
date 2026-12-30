@@ -1,0 +1,33 @@
+  overlapping Unique, point in the overlap       1                  -> ('<hit policy violated>',)
+  overlapping Unique, point outside it           2                  -> ('"a"',)
+  Any with different outputs, in the overlap     1                  -> ('<hit policy violated>',)
+  First, same rules                              1                  -> ('"a"',)
+  Priority, order b before a, b matched twice    1                  -> ('"b"',)
+  no rule matches, no default                    1                  -> (None,)
+  closed end                                     2                  -> ('"a"',)
+  open end                                       1000001/1000000    -> ('"a"',)
+  explicit null output, same as a missing rule   1                  -> (None,)
+  missing rule in the same table                 0                  -> (None,)
+  default equal to a rule output                 0                  -> ('"a"',)
+  default a, rule with output null matches       1                  -> (None,)
+  default a, no rule matches                     0                  -> ('"a"',)
+  output text "null"                             1                  -> ('"null"',)
+  output text "null", no rule matches            0                  -> (None,)
+  output text "<no rule>"                        1                  -> ('"<no rule>"',)
+  output text "<no rule>", no rule matches       0                  -> (None,)
+  output text <no rule>                          1                  -> ('<no rule>',)
+  output text <no rule>, no rule matches         0                  -> (None,)
+  output text ""                                 1                  -> ('""',)
+  output text "", no rule matches                0                  -> (None,)
+  negated list                                   b,c                -> (None,)
+  value not mentioned                            z                  -> ('1',)
+  Collect sum                                    1                  -> ('agg', 5)
+  expression in a cell                                              -> file rejected: expression in a cell
+  Priority without an order                                         -> file rejected: priority without an output order
+  Priority, output outside the order                                -> file rejected: output outside the output order
+  text and number in one column                                     -> file rejected: mixed types in one column
+  output is the expression x                                        -> kept as text ('x',), not evaluated
+  empty box side                                                    -> rejected
+random files 5000 points 200000 differences 0
+replay tables {'files': 3, 'points': 60000}
+corpus tables 1526 points 91560 differences 0

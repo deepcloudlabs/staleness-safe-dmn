@@ -1,0 +1,767 @@
+[
+ {
+  "policy": "tuned",
+  "parameter": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "phase": "independent",
+  "learn_error": 0.0016612281222189262,
+  "learn_reads": 1.3687926431326016,
+  "decisions": 12582,
+  "wrong": 20,
+  "reads": 18847,
+  "calls": 8542,
+  "rounds": 8542,
+  "optimistic": 14,
+  "reused": 0,
+  "wrong_reused": 0,
+  "stale": 0,
+  "left_envelope": 0,
+  "left_box": 0,
+  "any_left": 0,
+  "reused_any_left": 0,
+  "reused_left": 0,
+  "read_outside": 0,
+  "reopened": 0,
+  "extra_reads": 0,
+  "no_cached": 0,
+  "initial": 0,
+  "reports": 0,
+  "polls": 0,
+  "installs": 0,
+  "any_env": 0,
+  "reused_any_env": 0,
+  "reused_env": 0,
+  "error": 0.0015895724050230488,
+  "reads_per_decision": 1.49793355587347,
+  "error_ci": [
+   0.000791787660861834,
+   0.0025740046461238814
+  ],
+  "reads_ci": [
+   1.4893905646127705,
+   1.5062821922813303
+  ],
+  "other_seeds": [
+   {
+    "error": 0.001271657924018439,
+    "reads_per_decision": 1.4952312827849308
+   },
+   {
+    "error": 0.001271657924018439,
+    "reads_per_decision": 1.4971387696709586
+   },
+   {
+    "error": 0.0011921793037672865,
+    "reads_per_decision": 1.4917342234938802
+   },
+   {
+    "error": 0.0017485296455253536,
+    "reads_per_decision": 1.4899062152281037
+   },
+   {
+    "error": 0.0013511365442695914,
+    "reads_per_decision": 1.4966618979494517
+   },
+   {
+    "error": 0.0019074868860276585,
+    "reads_per_decision": 1.4917342234938802
+   },
+   {
+    "error": 0.001430615164520744,
+    "reads_per_decision": 1.4988078206962328
+   },
+   {
+    "error": 0.0015100937847718965,
+    "reads_per_decision": 1.4947544110634239
+   },
+   {
+    "error": 0.0015100937847718965,
+    "reads_per_decision": 1.4925290096963917
+   }
+  ]
+ },
+ {
+  "policy": "tuned",
+  "parameter": [
+   3,
+   5,
+   5,
+   5
+  ],
+  "phase": "independent",
+  "learn_error": 0.001423909819044794,
+  "learn_reads": 1.4802135864728567,
+  "decisions": 12582,
+  "wrong": 19,
+  "reads": 20160,
+  "calls": 9219,
+  "rounds": 9219,
+  "optimistic": 15,
+  "reused": 0,
+  "wrong_reused": 0,
+  "stale": 0,
+  "left_envelope": 0,
+  "left_box": 0,
+  "any_left": 0,
+  "reused_any_left": 0,
+  "reused_left": 0,
+  "read_outside": 0,
+  "reopened": 0,
+  "extra_reads": 0,
+  "no_cached": 0,
+  "initial": 0,
+  "reports": 0,
+  "polls": 0,
+  "installs": 0,
+  "any_env": 0,
+  "reused_any_env": 0,
+  "reused_env": 0,
+  "error": 0.0015100937847718965,
+  "reads_per_decision": 1.6022889842632333,
+  "error_ci": [
+   0.0007946962328866486,
+   0.002386084361924183
+  ],
+  "reads_ci": [
+   1.5933633235591622,
+   1.6109032149510045
+  ],
+  "other_seeds": [
+   {
+    "error": 0.0011921793037672865,
+    "reads_per_decision": 1.6002225401367032
+   },
+   {
+    "error": 0.0013511365442695914,
+    "reads_per_decision": 1.603719599427754
+   },
+   {
+    "error": 0.0009537434430138292,
+    "reads_per_decision": 1.5951359084406296
+   },
+   {
+    "error": 0.0015100937847718965,
+    "reads_per_decision": 1.5943411222381179
+   },
+   {
+    "error": 0.001430615164520744,
+    "reads_per_decision": 1.6004609759974566
+   },
+   {
+    "error": 0.0011127006835161342,
+    "reads_per_decision": 1.5978381815291687
+   },
+   {
+    "error": 0.0008742648227626768,
+    "reads_per_decision": 1.6016531553012239
+   },
+   {
+    "error": 0.0011127006835161342,
+    "reads_per_decision": 1.6005404546177078
+   },
+   {
+    "error": 0.0011921793037672865,
+    "reads_per_decision": 1.5955333015418853
+   }
+  ]
+ },
+ {
+  "policy": "tuned",
+  "parameter": [
+   3,
+   4,
+   5,
+   5
+  ],
+  "phase": "independent",
+  "learn_error": 0.0013645802432512607,
+  "learn_reads": 1.5190744586176208,
+  "decisions": 12582,
+  "wrong": 19,
+  "reads": 20638,
+  "calls": 9400,
+  "rounds": 9400,
+  "optimistic": 15,
+  "reused": 0,
+  "wrong_reused": 0,
+  "stale": 0,
+  "left_envelope": 0,
+  "left_box": 0,
+  "any_left": 0,
+  "reused_any_left": 0,
+  "reused_left": 0,
+  "read_outside": 0,
+  "reopened": 0,
+  "extra_reads": 0,
+  "no_cached": 0,
+  "initial": 0,
+  "reports": 0,
+  "polls": 0,
+  "installs": 0,
+  "any_env": 0,
+  "reused_any_env": 0,
+  "reused_env": 0,
+  "error": 0.0015100937847718965,
+  "reads_per_decision": 1.640279764743284,
+  "error_ci": [
+   0.0007946962328866486,
+   0.002386084361924183
+  ],
+  "reads_ci": [
+   1.6324279336618295,
+   1.648862922075515
+  ],
+  "other_seeds": [
+   {
+    "error": 0.0011921793037672865,
+    "reads_per_decision": 1.6383722778572565
+   },
+   {
+    "error": 0.001430615164520744,
+    "reads_per_decision": 1.6428230805913209
+   },
+   {
+    "error": 0.0009537434430138292,
+    "reads_per_decision": 1.6347162613257034
+   },
+   {
+    "error": 0.001430615164520744,
+    "reads_per_decision": 1.632967731680178
+   },
+   {
+    "error": 0.0015100937847718965,
+    "reads_per_decision": 1.6395644571610237
+   },
+   {
+    "error": 0.0011127006835161342,
+    "reads_per_decision": 1.6374980130344938
+   },
+   {
+    "error": 0.0008742648227626768,
+    "reads_per_decision": 1.640200286123033
+   },
+   {
+    "error": 0.0011127006835161342,
+    "reads_per_decision": 1.6409950723255444
+   },
+   {
+    "error": 0.0013511365442695914,
+    "reads_per_decision": 1.6371006199332379
+   }
+  ]
+ },
+ {
+  "policy": "tuned",
+  "parameter": [
+   1,
+   5,
+   5,
+   5
+  ],
+  "phase": "independent",
+  "learn_error": 0.0006526253337288639,
+  "learn_reads": 2.0264016612281224,
+  "decisions": 12582,
+  "wrong": 6,
+  "reads": 26704,
+  "calls": 12582,
+  "rounds": 12582,
+  "optimistic": 5,
+  "reused": 0,
+  "wrong_reused": 0,
+  "stale": 0,
+  "left_envelope": 0,
+  "left_box": 0,
+  "any_left": 0,
+  "reused_any_left": 0,
+  "reused_left": 0,
+  "read_outside": 0,
+  "reopened": 0,
+  "extra_reads": 0,
+  "no_cached": 0,
+  "initial": 0,
+  "reports": 0,
+  "polls": 0,
+  "installs": 0,
+  "any_env": 0,
+  "reused_any_env": 0,
+  "reused_env": 0,
+  "error": 0.0004768717215069146,
+  "reads_per_decision": 2.122397075186775,
+  "error_ci": [
+   7.920760714702974e-05,
+   0.0010306172705717132
+  ],
+  "reads_ci": [
+   2.115626191592917,
+   2.1295016097884245
+  ],
+  "other_seeds": [
+   {
+    "error": 0.0003973931012557622,
+    "reads_per_decision": 2.1216817676045143
+   },
+   {
+    "error": 0.0002384358607534573,
+    "reads_per_decision": 2.1222381179462726
+   },
+   {
+    "error": 0.0002384358607534573,
+    "reads_per_decision": 2.1186615800349706
+   },
+   {
+    "error": 0.0006358289620092195,
+    "reads_per_decision": 2.120330631060245
+   },
+   {
+    "error": 0.0003973931012557622,
+    "reads_per_decision": 2.124066126212049
+   },
+   {
+    "error": 0.0003973931012557622,
+    "reads_per_decision": 2.1181052296932124
+   },
+   {
+    "error": 0.00031791448100460976,
+    "reads_per_decision": 2.124622476553807
+   },
+   {
+    "error": 0.00031791448100460976,
+    "reads_per_decision": 2.121999682085519
+   },
+   {
+    "error": 0.0004768717215069146,
+    "reads_per_decision": 2.1193768876172308
+   }
+  ]
+ },
+ {
+  "policy": "tuned",
+  "parameter": [
+   1,
+   3,
+   5,
+   5
+  ],
+  "phase": "independent",
+  "learn_error": 0.0005339661821417977,
+  "learn_reads": 2.13568673983981,
+  "decisions": 12582,
+  "wrong": 6,
+  "reads": 27975,
+  "calls": 12582,
+  "rounds": 12582,
+  "optimistic": 5,
+  "reused": 0,
+  "wrong_reused": 0,
+  "stale": 0,
+  "left_envelope": 0,
+  "left_box": 0,
+  "any_left": 0,
+  "reused_any_left": 0,
+  "reused_left": 0,
+  "read_outside": 0,
+  "reopened": 0,
+  "extra_reads": 0,
+  "no_cached": 0,
+  "initial": 0,
+  "reports": 0,
+  "polls": 0,
+  "installs": 0,
+  "any_env": 0,
+  "reused_any_env": 0,
+  "reused_env": 0,
+  "error": 0.0004768717215069146,
+  "reads_per_decision": 2.2234144015259893,
+  "error_ci": [
+   7.920760714702974e-05,
+   0.0010306172705717132
+  ],
+  "reads_ci": [
+   2.2163830889536444,
+   2.230374705410178
+  ],
+  "other_seeds": [
+   {
+    "error": 0.0003973931012557622,
+    "reads_per_decision": 2.2255603242727706
+   },
+   {
+    "error": 0.0002384358607534573,
+    "reads_per_decision": 2.229375298044826
+   },
+   {
+    "error": 0.0002384358607534573,
+    "reads_per_decision": 2.2270704180575427
+   },
+   {
+    "error": 0.0004768717215069146,
+    "reads_per_decision": 2.2244476235892545
+   },
+   {
+    "error": 0.0005563503417580671,
+    "reads_per_decision": 2.230487998728342
+   },
+   {
+    "error": 0.0003973931012557622,
+    "reads_per_decision": 2.224606580829757
+   },
+   {
+    "error": 0.00031791448100460976,
+    "reads_per_decision": 2.226593546336036
+   },
+   {
+    "error": 0.00031791448100460976,
+    "reads_per_decision": 2.2281036401208074
+   },
+   {
+    "error": 0.0004768717215069146,
+    "reads_per_decision": 2.224606580829757
+   }
+  ]
+ },
+ {
+  "policy": "tuned",
+  "parameter": [
+   1,
+   3,
+   3,
+   5
+  ],
+  "phase": "independent",
+  "learn_error": 0.00047463660634826463,
+  "learn_reads": 2.2486502521506972,
+  "decisions": 12582,
+  "wrong": 6,
+  "reads": 29274,
+  "calls": 12582,
+  "rounds": 12582,
+  "optimistic": 5,
+  "reused": 0,
+  "wrong_reused": 0,
+  "stale": 0,
+  "left_envelope": 0,
+  "left_box": 0,
+  "any_left": 0,
+  "reused_any_left": 0,
+  "reused_left": 0,
+  "read_outside": 0,
+  "reopened": 0,
+  "extra_reads": 0,
+  "no_cached": 0,
+  "initial": 0,
+  "reports": 0,
+  "polls": 0,
+  "installs": 0,
+  "any_env": 0,
+  "reused_any_env": 0,
+  "reused_env": 0,
+  "error": 0.0004768717215069146,
+  "reads_per_decision": 2.3266571292322364,
+  "error_ci": [
+   7.920760714702974e-05,
+   0.0010306172705717132
+  ],
+  "reads_ci": [
+   2.3194319757642234,
+   2.3335774161937666
+  ],
+  "other_seeds": [
+   {
+    "error": 0.0003973931012557622,
+    "reads_per_decision": 2.3309489747257985
+   },
+   {
+    "error": 0.0002384358607534573,
+    "reads_per_decision": 2.335320298839612
+   },
+   {
+    "error": 0.0002384358607534573,
+    "reads_per_decision": 2.330551581624543
+   },
+   {
+    "error": 0.0004768717215069146,
+    "reads_per_decision": 2.329518359561278
+   },
+   {
+    "error": 0.0005563503417580671,
+    "reads_per_decision": 2.3381020505484025
+   },
+   {
+    "error": 0.0003973931012557622,
+    "reads_per_decision": 2.331425846447306
+   },
+   {
+    "error": 0.00031791448100460976,
+    "reads_per_decision": 2.335717691940868
+   },
+   {
+    "error": 0.00031791448100460976,
+    "reads_per_decision": 2.3333333333333335
+   },
+   {
+    "error": 0.0004768717215069146,
+    "reads_per_decision": 2.3282467016372594
+   }
+  ]
+ },
+ {
+  "policy": "tuned",
+  "parameter": [
+   1,
+   1,
+   2,
+   5
+  ],
+  "phase": "independent",
+  "learn_error": 0.00023731830317413232,
+  "learn_reads": 2.9341441708691782,
+  "decisions": 12582,
+  "wrong": 6,
+  "reads": 37528,
+  "calls": 12582,
+  "rounds": 12582,
+  "optimistic": 5,
+  "reused": 0,
+  "wrong_reused": 0,
+  "stale": 0,
+  "left_envelope": 0,
+  "left_box": 0,
+  "any_left": 0,
+  "reused_any_left": 0,
+  "reused_left": 0,
+  "read_outside": 0,
+  "reopened": 0,
+  "extra_reads": 0,
+  "no_cached": 0,
+  "initial": 0,
+  "reports": 0,
+  "polls": 0,
+  "installs": 0,
+  "any_env": 0,
+  "reused_any_env": 0,
+  "reused_env": 0,
+  "error": 0.0004768717215069146,
+  "reads_per_decision": 2.982673660785249,
+  "error_ci": [
+   7.920760714702974e-05,
+   0.0010306172705717132
+  ],
+  "reads_ci": [
+   2.978427878079781,
+   2.9868732928165964
+  ],
+  "other_seeds": [
+   {
+    "error": 0.0002384358607534573,
+    "reads_per_decision": 2.9841042759497696
+   },
+   {
+    "error": 0.0002384358607534573,
+    "reads_per_decision": 2.982435224924495
+   },
+   {
+    "error": 0.0002384358607534573,
+    "reads_per_decision": 2.9785407725321886
+   },
+   {
+    "error": 0.0004768717215069146,
+    "reads_per_decision": 2.9802893021777144
+   },
+   {
+    "error": 0.0003973931012557622,
+    "reads_per_decision": 2.9848195835320297
+   },
+   {
+    "error": 0.0003973931012557622,
+    "reads_per_decision": 2.9830710538865044
+   },
+   {
+    "error": 0.00031791448100460976,
+    "reads_per_decision": 2.985852805595295
+   },
+   {
+    "error": 0.00031791448100460976,
+    "reads_per_decision": 2.983786361468765
+   },
+   {
+    "error": 0.0004768717215069146,
+    "reads_per_decision": 2.981084088380226
+   }
+  ]
+ },
+ {
+  "policy": "tuned",
+  "parameter": [
+   1,
+   1,
+   3,
+   1
+  ],
+  "phase": "independent",
+  "learn_error": 0.00011865915158706616,
+  "learn_reads": 3.4547018688816373,
+  "decisions": 12582,
+  "wrong": 0,
+  "reads": 43772,
+  "calls": 12582,
+  "rounds": 12582,
+  "optimistic": 0,
+  "reused": 0,
+  "wrong_reused": 0,
+  "stale": 0,
+  "left_envelope": 0,
+  "left_box": 0,
+  "any_left": 0,
+  "reused_any_left": 0,
+  "reused_left": 0,
+  "read_outside": 0,
+  "reopened": 0,
+  "extra_reads": 0,
+  "no_cached": 0,
+  "initial": 0,
+  "reports": 0,
+  "polls": 0,
+  "installs": 0,
+  "any_env": 0,
+  "reused_any_env": 0,
+  "reused_env": 0,
+  "error": 0.0,
+  "reads_per_decision": 3.4789381656334446,
+  "error_ci": [
+   0.0,
+   0.0
+  ],
+  "reads_ci": [
+   3.4751198050572216,
+   3.4830183383699715
+  ],
+  "other_seeds": [
+   {
+    "error": 0.0,
+    "reads_per_decision": 3.4768717215069147
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 3.481243045620728
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 3.4783023366714354
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 3.477507550468924
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 3.482196789063742
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 3.478222858051184
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 3.4821173104434906
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 3.479732951835956
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 3.4798124304562075
+   }
+  ]
+ },
+ {
+  "policy": "tuned",
+  "parameter": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "phase": "independent",
+  "learn_error": 0.0,
+  "learn_reads": 4.0,
+  "decisions": 12582,
+  "wrong": 0,
+  "reads": 50328,
+  "calls": 12582,
+  "rounds": 12582,
+  "optimistic": 0,
+  "reused": 0,
+  "wrong_reused": 0,
+  "stale": 0,
+  "left_envelope": 0,
+  "left_box": 0,
+  "any_left": 0,
+  "reused_any_left": 0,
+  "reused_left": 0,
+  "read_outside": 0,
+  "reopened": 0,
+  "extra_reads": 0,
+  "no_cached": 0,
+  "initial": 0,
+  "reports": 0,
+  "polls": 0,
+  "installs": 0,
+  "any_env": 0,
+  "reused_any_env": 0,
+  "reused_env": 0,
+  "error": 0.0,
+  "reads_per_decision": 4.0,
+  "error_ci": [
+   0.0,
+   0.0
+  ],
+  "reads_ci": [
+   4.0,
+   4.0
+  ],
+  "other_seeds": [
+   {
+    "error": 0.0,
+    "reads_per_decision": 4.0
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 4.0
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 4.0
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 4.0
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 4.0
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 4.0
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 4.0
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 4.0
+   },
+   {
+    "error": 0.0,
+    "reads_per_decision": 4.0
+   }
+  ]
+ }
+]

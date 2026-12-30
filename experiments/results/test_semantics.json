@@ -1,0 +1,214 @@
+{
+ "cases": [
+  {
+   "case": "overlapping Unique, point in the overlap",
+   "input": [
+    "1"
+   ],
+   "outcome": "('<hit policy violated>',)"
+  },
+  {
+   "case": "overlapping Unique, point outside it",
+   "input": [
+    "2"
+   ],
+   "outcome": "('\"a\"',)"
+  },
+  {
+   "case": "Any with different outputs, in the overlap",
+   "input": [
+    "1"
+   ],
+   "outcome": "('<hit policy violated>',)"
+  },
+  {
+   "case": "First, same rules",
+   "input": [
+    "1"
+   ],
+   "outcome": "('\"a\"',)"
+  },
+  {
+   "case": "Priority, order b before a, b matched twice",
+   "input": [
+    "1"
+   ],
+   "outcome": "('\"b\"',)"
+  },
+  {
+   "case": "no rule matches, no default",
+   "input": [
+    "1"
+   ],
+   "outcome": "(None,)"
+  },
+  {
+   "case": "closed end",
+   "input": [
+    "2"
+   ],
+   "outcome": "('\"a\"',)"
+  },
+  {
+   "case": "open end",
+   "input": [
+    "1000001/1000000"
+   ],
+   "outcome": "('\"a\"',)"
+  },
+  {
+   "case": "explicit null output, same as a missing rule",
+   "input": [
+    "1"
+   ],
+   "outcome": "(None,)"
+  },
+  {
+   "case": "missing rule in the same table",
+   "input": [
+    "0"
+   ],
+   "outcome": "(None,)"
+  },
+  {
+   "case": "default equal to a rule output",
+   "input": [
+    "0"
+   ],
+   "outcome": "('\"a\"',)"
+  },
+  {
+   "case": "default a, rule with output null matches",
+   "input": [
+    "1"
+   ],
+   "outcome": "(None,)"
+  },
+  {
+   "case": "default a, no rule matches",
+   "input": [
+    "0"
+   ],
+   "outcome": "('\"a\"',)"
+  },
+  {
+   "case": "output text \"null\"",
+   "input": [
+    "1"
+   ],
+   "outcome": "('\"null\"',)"
+  },
+  {
+   "case": "output text \"null\", no rule matches",
+   "input": [
+    "0"
+   ],
+   "outcome": "(None,)"
+  },
+  {
+   "case": "output text \"<no rule>\"",
+   "input": [
+    "1"
+   ],
+   "outcome": "('\"<no rule>\"',)"
+  },
+  {
+   "case": "output text \"<no rule>\", no rule matches",
+   "input": [
+    "0"
+   ],
+   "outcome": "(None,)"
+  },
+  {
+   "case": "output text <no rule>",
+   "input": [
+    "1"
+   ],
+   "outcome": "('<no rule>',)"
+  },
+  {
+   "case": "output text <no rule>, no rule matches",
+   "input": [
+    "0"
+   ],
+   "outcome": "(None,)"
+  },
+  {
+   "case": "output text \"\"",
+   "input": [
+    "1"
+   ],
+   "outcome": "('\"\"',)"
+  },
+  {
+   "case": "output text \"\", no rule matches",
+   "input": [
+    "0"
+   ],
+   "outcome": "(None,)"
+  },
+  {
+   "case": "negated list",
+   "input": [
+    "b,c"
+   ],
+   "outcome": "(None,)"
+  },
+  {
+   "case": "value not mentioned",
+   "input": [
+    "z"
+   ],
+   "outcome": "('1',)"
+  },
+  {
+   "case": "Collect sum",
+   "input": [
+    "1"
+   ],
+   "outcome": "('agg', 5)"
+  },
+  {
+   "case": "expression in a cell",
+   "input": [],
+   "outcome": "file rejected: expression in a cell"
+  },
+  {
+   "case": "Priority without an order",
+   "input": [],
+   "outcome": "file rejected: priority without an output order"
+  },
+  {
+   "case": "Priority, output outside the order",
+   "input": [],
+   "outcome": "file rejected: output outside the output order"
+  },
+  {
+   "case": "text and number in one column",
+   "input": [],
+   "outcome": "file rejected: mixed types in one column"
+  },
+  {
+   "case": "output is the expression x",
+   "input": [],
+   "outcome": "kept as text ('x',), not evaluated"
+  },
+  {
+   "case": "empty box side",
+   "input": [],
+   "outcome": "rejected"
+  }
+ ],
+ "random": {
+  "files": 5000,
+  "points": 200000
+ },
+ "replay_tables": {
+  "files": 3,
+  "points": 60000
+ },
+ "corpus": {
+  "tables": 1526,
+  "points": 91560
+ }
+}

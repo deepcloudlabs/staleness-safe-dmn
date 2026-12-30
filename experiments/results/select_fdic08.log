@@ -1,0 +1,5 @@
+fdic_2008_2011 | downloaded: rows 128694 distinct bank-quarters 128694 banks 8704 quarters 16 | rows with a missing ratio 0 a negative ratio 129 a zero ratio 1448 | kept: rows 127117 banks 8597
+fdic08 target 3% tuned [8, 8, 8]: 2.569% 0.717 reads | once 0.2: 0.971% 0.506 reads | column 0.2: 0.974% 0.522 reads | distance 0.01: 1.121% 0.454 reads
+fdic08 target 1% tuned [1, 8, 8]: 0.284% 1.478 reads | once 0.1: 0.425% 0.683 reads | column 0.1: 0.430% 0.689 reads | distance 0.05: 0.095% 0.982 reads
+fdic08 target 0.3% tuned [1, 8, 8]: 0.284% 1.478 reads | once 0.02: 0.031% 1.263 reads | column 0.02: 0.031% 1.263 reads | distance 0.1: 0.044% 1.565 reads
+fdic08 target 0.1% tuned [1, 8, 8]: 0.284% 1.478 reads | once 0.01: 0.023% 1.480 reads | column 0.01: 0.023% 1.480 reads | distance 0.2: 0.008% 2.084 reads

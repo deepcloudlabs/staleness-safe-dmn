@@ -1,0 +1,22 @@
+
+Strategy (before credit bureau) | tables 6 inputs 5 cells 1680 {'DECLINE': 0.6017857142857143, 'BUREAU': 0.38035714285714284, 'THROUGH': 0.017857142857142856}
+  Age                unknown: final decision certain  81.2%   all tables certain   0.0%
+  Marital status     unknown: final decision certain  71.8%   all tables certain   0.0%
+  Employment status  unknown: final decision certain  57.9%   all tables certain   0.0%
+  Existing customer  unknown: final decision certain  84.6%   all tables certain  52.5%
+  Burden             unknown: final decision certain   6.2%   all tables certain   1.2%
+  mean 0.6035714285714286 0.1075 backward 0.6062666666666667
+  propagation ms {'median': 1.8214500159956515, 'max': 27.881499961949885}
+  several unknown, boxes 3854 {'stale': 2.587, 'exact': 2.064, 'propagated': 2.065, 'tables': 2.513, 'backward': 2.072, 'safe': 0.248, 'safe_propagated': 0.248, 'safe_tables': 0.018, 'safe_backward': 0.248, 'differ': 0.001}
+
+Routing (after credit bureau) | tables 4 inputs 7 cells 43680 {'DECLINE': 0.7626373626373626, 'REFER': 0.015247252747252747, 'ACCEPT': 0.2221153846153846}
+  Age                unknown: final decision certain  96.8%   all tables certain   0.0%
+  Marital status     unknown: final decision certain  96.8%   all tables certain   0.0%
+  Employment status  unknown: final decision certain  93.7%   all tables certain   0.0%
+  Existing customer  unknown: final decision certain  95.2%   all tables certain  71.5%
+  Burden             unknown: final decision certain  50.0%   all tables certain   0.0%
+  Credit score       unknown: final decision certain  64.3%   all tables certain   1.6%
+  Bankrupt           unknown: final decision certain  52.5%   all tables certain  52.5%
+  mean 0.7847919937205651 0.17953296703296706 backward 0.7841904761904763
+  propagation ms {'median': 3.6413000198081136, 'max': 41.50870000012219}
+  several unknown, boxes 3969 {'stale': 3.548, 'exact': 2.008, 'propagated': 2.008, 'tables': 3.362, 'backward': 2.01, 'safe': 0.403, 'safe_propagated': 0.403, 'safe_tables': 0.017, 'safe_backward': 0.403, 'differ': 0.0}

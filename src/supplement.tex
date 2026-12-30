@@ -1,0 +1,468 @@
+% Anonymous supplement.  Tables tab_*.tex are written by experiments/report.py.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,graphicx}
+\usepackage[hidelinks,pdfauthor={},pdftitle={},pdfsubject={},pdfcreator={},pdfproducer={}]{hyperref}
+\pdfinfoomitdate=1
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+\DeclareUnicodeCharacter{03B9}{\ensuremath{\iota}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\newcommand{\Ess}{\mathrm{Ess}}
+\newcommand{\nul}{\mathsf{null}}
+\newcommand{\f}[1]{\texttt{\detokenize{#1}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\title{Supplement: When Does Stale Data Change a Decision?\\ Staleness-Safe Caching for DMN Decision Tables}
+\author{Anonymous Author(s)}\date{}
+\makeatletter\newcommand{\tin}[1]{\@@input #1.tex }\makeatother
+\sloppy
+\begin{document}
+\maketitle
+Paths are relative to the folder \f{experiments/} of the archive unless they start with \f{lean/}. Theorem, table and section numbers without S refer to the paper.
+
+\section{Supported DMN constructs and outcomes}\label{s:support}
+Tests: \f{test_semantics.py}, results in \f{results/test_semantics.json}.
+
+\begin{longtable}{@{}L{5cm}L{4cm}L{6.8cm}@{}}
+\toprule Situation & Result & Remark\\\midrule\endhead
+Literals, comparisons, ranges, lists, negation, ``--'' & supported & Constants become exact fractions. Open and closed ends are kept apart: with a constant $c$, the atoms are $(\cdot,c)$, $\{c\}$ and $(c,\cdot)$.\\
+Test with an expression & table rejected & 506 public tables.\\
+Unique, two rules match & marker ``violated'' & Not $\nul$. The table is invalid at this point.\\
+Any, matching rules with different outputs & marker ``violated'' & Matching rules with the same output are valid.\\
+First & first matching rule & \\
+Priority & highest output in the listed order & Two matching rules with the same priority have the same output. No order, or an output outside the order: table rejected.\\
+No rule matches & default output, else $\nul$ & \\
+A rule with output $\nul$, no default & same outcome as no match & Both return $\nul$ to the process. In the program, $\nul$ is a marker of its own and not a text, so an output text such as ``null'' is a different outcome.\\
+A rule with output $\nul$, default $d$ & $\nul$ if the rule matches, $d$ if no rule matches & Two different outcomes, tested separately: $x=1$ gives $\nul$, $x=0$ gives $d$.\\
+A rule with the output that is also the default & same outcome & Outcomes are compared, not rules.\\
+Output is an expression, e.g.\ the value of $x$ & kept as text & Constancy on cells holds for the text only, so such outputs are outside the model. Tables with one are not in the main sample.\\
+Text and numbers in one column & table rejected & 2 public tables.\\
+Collect & multiset or aggregate as one outcome & \\
+Empty box side & rejected with an error & An empty product would be vacuously safe.\\\bottomrule
+\end{longtable}
+
+The second evaluator in \f{test_semantics.py} reads the XML again and evaluates cells directly, without atoms or masks. It was written by us, so it protects against slips but not against a shared misreading of the standard. An independent reference is the test suite of the DMN Technology Compatibility Kit (dmn-tck/tck, commit 83608b1), whose expected results were written by others. \f{test_tck.py} evaluates the tables on the inputs of the test cases.
+
+\begin{table}[h]\caption{Expected results of the compatibility kit.}
+\begin{tabular}{@{}L{11.5cm}r@{}}
+\toprule Result nodes & Number\\\midrule
+All result nodes of the suite & 3\,595\\
+Not a decision table or a call of one & 3\,495\\
+Skipped: expression in a cell & 31\\
+Skipped: Priority or Output order without an order for every output & 6\\
+Skipped: computed output & 3\\
+Skipped: needs an intermediate decision outside the reader & 3\\
+Checked & 57\\
+Different from the expected result, for either of our evaluators & 0\\\bottomrule
+\end{tabular}\end{table}
+
+The 57 nodes belong to 27 tables in 19 test folders and cover all hit policies (Unique 13, Priority 8, Any 6, First 6, Rule order 6, Output order 3, Collect 4, with sum 5, count 3, minimum 3). They reach 66 of the 129 rules. For three nodes, the expected value of an intermediate decision served as input. To see whether the comparison can fail, we put eight deliberate mistakes into the reader, one at a time: lower or upper ends of intervals swapped between open and closed, First takes the last rule, Priority takes the lowest output, Output order read as Rule order, Any read as Unique, sum or minimum read as maximum. Each was revealed, by 1 to 10 nodes. The suite has limits: none of the 57 expected results is $\nul$, so rule gaps and violated hit policies are only covered by our own tests. We did not run another engine.
+
+\section{Execution traces for the protocol}\label{s:traces}
+Tests: \f{test_protocol.py}, results in \f{results/test_protocol.json}.
+
+\begin{longtable}{@{}L{5.4cm}L{5cm}L{5.4cm}@{}}
+\toprule Trace & Without the rule & With the rule of the paper\\\midrule\endhead
+$f(x)=1$ iff $x\geq 1$, cached $0$, envelope $[1,2]$ & cached outcome $0$, wrong & outcome of a point of $B$: $1$\\
+$a\oplus b$, cached $(0,0)$, $B=\{1\}\times\{0,1\}$, $b$ read & old $a$: wrong for both values of $b$ & point of $B'$: right for both\\
+A value read lies outside its envelope & answer from an unsafe box & box is built again from the value read, it is unsafe, $a$ is read next\\
+Source moves $(a,b)$ from $(1,0)$ to $(0,1)$ between two reads, table ``$a$ and $b$'' & $(1,1)$, approve, never true & version check fails, both read again, outcome $0$ (4 reads). Or $a$ is aged to the last read, box unsafe, $a$ read again\\
+Independent sources with own counters: $a$ is read as $1$ with number 1, $b$ later as $1$ with number 1, but $a$ had moved to $0$ before & equal numbers taken for one instant: $(1,1)$, never true & a second look at the counters after the last read shows that $a$ has changed, read again\\
+``$a$ and $b$''. Source: $(1,0)$, $(0,1)$, $(1,0)$, $(0,1)$. $a=1$, $b=1$, then again $a=1$, $b=1$ are read, one in each step & both values are the same at the second look: $(1,1)$, never true & version numbers have grown, read again\\
+``$a$ and $b$'', $B=\{0,1\}\times\{1\}$. While $a=1$ is read, the envelope of $b$ grows to $\{0,1\}$, and $b$ is $0$ & one round, old side of $b$: outcome $1$, wrong for the end of the read, right for its start & the box for the end is $\{1\}\times\{0,1\}$, unsafe, read $b$\\
+Approval at $0$, $T=10$, timer handled at $11$, payment at $10.5$ & payment uses the expired approval & check $t<T$ at the effect: decide again\\
+$t=T=1$, thresholds $x\geq 1$ and $x>1$ & -- & uncertain for $\geq$, certain for $>$. Reuse only for $t<T$\\
+Two inputs of different age & lifetime $6$ if ages are ignored & lifetime $3$\\
+$a$ silently becomes $1$ in its zone $\{0,1\}$, then report $b=1$ & old $a=0$: outcome $0$, wrong & box of zones unsafe, ask for $a$: outcome $1$\\
+$f(x)=x$, zone $\{0\}$ confirmed. The source moves to $1$, its report is on the way & the cache answers $0$, wrong. Its state is the same as if $x$ were still $0$ & marker or delay envelope (Sect.~\ref{s:push}), otherwise read again\\
+$f(x)=x$. Zone 1, $\{0,1\}$, is sent and then zone 2, $\{0\}$. Zone 2 arrives first and is confirmed, zone 1 comes later, then $x$ becomes $1$ & the source installs zone 1 and stays silent, the cache relies on zone 2: outcome $0$, wrong & the source ignores zone 1, reports $1$: right\\\bottomrule
+\end{longtable}
+
+\paragraph{Which premises hold when.} Proposition~2 speaks about one box, that is, one instant $\tau$. (S)~\emph{Snapshot}: the values read carry one version that stands for one instant for all sources asked. $\tau$ is this instant. (V)~\emph{Validation}: after the last read, a second look finds the same version of every value read. $\tau$ is the end of the last read. A version is a number that grows with each change of the value and is not used again while the check lasts. Comparing values is not enough, because a value can change and return. (E)~\emph{Ageing}: the values read are aged to the end of the last read, so their sides are sets and not points. $\tau$ is this end.
+\begin{center}\begin{tabular}{@{}L{5.6cm}L{4.6cm}L{4.9cm}@{}}
+\toprule & (S), (V) & (E)\\\midrule
+Part (a), a safe box gives the outcome at $\tau$ & if the unread sides are envelopes for $\tau$ & the same, by Proposition~1\\
+Part (b), one round is enough & if $B$ was built with unread sides that already cover $\tau$, and no value lies outside its side & not guaranteed\\\bottomrule
+\end{tabular}\end{center}
+In all other cases, the box is built again for the new $\tau$ and checked, and reading goes on. When the time allowed is used up, only a validated snapshot of all inputs gives an answer, or there is none. The Lean theorem \f{one_round_needs_one_instant} is the example with $a$ and $b$ above.
+
+\paragraph{Random runs with reads that take time.} Integer inputs change by at most 1 per time unit, a read takes one or two units, and 4\,000 decisions needed a read. After one round, the box for the end of the reads was safe in 3\,339 of them, after two to four rounds in 490. Of the others, 169 were answered by a validated snapshot (1\,048 tries), and 2 remained without an answer after 30 tries. So 3\,998 of the 4\,000 requests (99.95\,\%) got an answer, and all of these answers were right for the instant they refer to. If the old sides of the unread inputs are kept after one round, 89 of the 4\,000 answers are wrong and one is missing, because a value lay outside its old side. In 35 of the 1\,048 tries, all values were the same at the second look although one had changed in between. A look at values only would have accepted them, and one of the answers would have been wrong.
+
+\paragraph{Lifetime, special cases.} $\rho_i(M)$ is $0$ if $M$ can be reached now, and $\infty$ if it is never reached. A rate $\delta_i=0$ keeps the envelope constant. If $B$ is unsafe now, $T=0$ and the outcome must not be reused at all. $T=\infty$ if no other outcome exists or none can be reached. A cached value of age $a_i$ has the envelope $E_i(x_i,a_i+t)$ at time $t$ from now. The learned envelopes of our experiments are not nested over age: at $\alpha=0.02$ this fails for 36 of 210 groups (banks) and 735 of 2\,832 (air quality). The experiments therefore do not use Theorem~2. They check the box at each request.
+
+\section{A trace in a process}
+Process: \emph{business rule task} ``approve'' $\rightarrow$ \emph{user task} ``release'' $\rightarrow$ \emph{service task} ``pay'', with a timer boundary event at $T$ on ``release''. The task ``approve'' stores this record: outcome, version of the decision model, version and time stamp of each input, and the limit $T$, which is itself excluded. ``pay'' checks $t<T$ and compares the stored model version with the deployed one, and pays, in one transaction.
+
+\begin{tabular}{@{}L{4.2cm}rL{4.6cm}L{5cm}@{}}
+\toprule Branch & Time & Event & Expected action\\\midrule
+In time & 4 & ``pay'' starts, $4<10$, same model & pay\\
+Late timer & 10.5 & ``pay'' starts before the timer is handled at 11 & check fails, decide again with new data\\
+Exactly at the limit & 10 & ``pay'' starts & $t<T$ fails, decide again\\
+New model version at 5 & 6 & ``pay'' starts, $6<10$, versions differ & decide again with the new model\\
+New decision, same outcome & 10.5 & after ``decide again'' & pay with the new record\\
+New decision, other outcome & 10.5 & after ``decide again'' & do not pay, follow the branch of the new outcome\\\bottomrule
+\end{tabular}
+
+If payment is a call to another system, the check and the effect are not one transaction. Then either that system accepts the limit $T$ and checks $t<T$, or the time between check and effect is outside the guarantee. The first four branches are executed in \f{test_protocol.py}. We did not run them in a BPMN engine.
+
+\section{Push protocol}\label{s:push}
+Each source $i$ holds its current zone and its number. (1)~A source reports value and zone number when its value leaves the zone. (2)~On a report, the cache replaces the side of this input by the atom reported. The other sides stay the zones. If the box is not safe, it asks for the inputs in $\Ess$ of this box. (3)~It computes new zones, gives them a higher number and sends them. (4)~A source that receives a zone with a number smaller than its own ignores it. Otherwise it installs the zone and answers with its value if the value is already outside. Otherwise it confirms the number. (5)~Reports with an old number are used as a value read but not as a confirmation. (6)~The cache answers only if all current numbers are confirmed and no question is open.
+
+\f{test_protocol.py} runs 3\,000 random executions with changes during installation, simultaneous exits and old reports. Channels are ordered in both directions there. All of them ended in the right outcome. All 90\,642 answers given while no message was in transit were right. The cache cannot see that a report is on its way. Of 2\,415 answers given under rule~(6) while a message was still in transit, 1\,759 were wrong (72.8\,\%). ``No message in transit'' is therefore not a condition that the cache can test, and rules (1) to (6) are safe only without delay.
+
+\paragraph{With delays.} One of two further rules is needed.
+\emph{Marker.} (7)~When all numbers are confirmed, the cache notes its answer and sends a marker to every source. A source returns it on the same ordered channel as its reports, together with the number of its active zone. If all markers are back with the current numbers and no report and no new zone came in between, no source had left its zone when the markers were sent. The noted answer is the outcome at that instant. Otherwise the cache handles the reports and starts again. This needs ordered channels without loss from the sources to the cache, but no bound on the delay. In 3\,000 random runs, all 57\,307 answers were right for the instant of the markers, and the cache had to start again 6\,881 times. In 56\,347 cases, the answer was still the outcome when the last marker was back, in the other 960 it had become old.
+\emph{Bounded delay.} (7')~A message takes at most $d$, and the envelopes are nested, $E_i(z,s)\subseteq E_i(z,t)$ for $s\leq t$. Suppose that a zone is confirmed and no report has come in. If the zone is older than $d$, the value was in it $d$ ago. If it is younger, the value was in it when the confirmation was sent, less than $d$ ago. In both cases, the current value lies in the union of the $E_i(z,d)$ over the values $z$ of the zone. A value that arrived at $r$ was read not before $r-d$, so at $s$ it has at most the age $s-r+d$. The cache answers if the box of these sides is safe and reads otherwise. A bound on the delay alone is not enough, the change during the delay must be bounded as well. Without either rule, a delayed push is outside our guarantee.
+
+We ran the whole protocol in time units: 1\,500 random tables with integer inputs, each changing by 1 with probability 0.1 per unit, every message with a delay of 0 to $d=3$ units. A request that cannot be answered at once reads the essential inputs, in at most four rounds, and then takes snapshots with a second look, at most 30.
+
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule & Requests & At once & After reads & By snapshot & No answer & Wrong\\\midrule
+Number & 18\,790 & 16\,352 & 990 & 1\,447 & 1 & 0\\\bottomrule
+\end{tabular}
+
+The 2\,438 requests that were not answered at once waited 22 units in the median, 54 at the 95\,\% quantile and at most 167. Reads and snapshots together fetched 28\,363 values. In 624 answers, a zone was younger than $d$. If the cache trusts the zones alone, it answers 16\,590 requests at once, 19 of them wrongly. The numbers depend on the chosen rates and show that the rules work together, not how fast a real system is.
+
+\paragraph{Zones that overtake each other.} Rule (4) needs the comparison of numbers if two zones for one source can be on the way at the same time and the channel to the source is not ordered. In 3\,000 random runs in which zones may overtake each other, the cache ended in a wrong outcome in 12 of them if a source installs every zone, and in none if it ignores older ones. The marker rule also stays right under these conditions (59\,773 answers for the instant of the markers, none wrong). An ordered channel to the source, or at most one open zone for each source, has the same effect as the comparison.
+
+
+Messages in the replay, without delay and without markers. Values: initial reads, reports and further reads. Nothing is bundled: each value is followed by one message with a new zone and one confirmation, and each initial or further read needs one request. ``All messages'' is thus three times the values plus the requests. A system that sends the request together with a zone, or one message for several inputs, needs fewer.
+
+{\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule & & Initial & & Further & \multicolumn{2}{c}{Values} & Re- & \multicolumn{2}{c}{All messages} & Changed\\
+Case & Decisions & reads & Reports & reads & number & per decision & quests & number & per decision & steps\\\midrule
+Banks & 60\,998 & 23\,790 & 1\,729 & 406 & 25\,925 & 0.425 & 24\,196 & 101\,971 & 1.672 & 1.9\,\%\\
+Air quality & 199\,377 & 72 & 15\,344 & 6\,757 & 22\,173 & 0.111 & 6\,829 & 73\,348 & 0.368 & 5.9\,\%\\\bottomrule
+\end{tabular}}
+
+The share of initial reads depends on the length of a history: at most 8 quarters per bank, about 17\,000 hours per station. If a report arrived one step late, every step in which the outcome changes would be answered wrongly.
+
+\section{Related approaches on one example}
+Example: the table of Fig.~1 of the paper, cached score $706$, debt ratio $25$, box $B^3$. The score is some weeks old, the debt ratio some days. References are given by name and year. For the entries marked~$\dagger$ we rely on the abstract, because the full text was not accessible to us. These rows say what the abstract states and not what the approach cannot do, and we draw no conclusion about novelty from them. The comparison is qualitative. We did not run these systems.
+
+\begin{longtable}{@{}L{3.6cm}L{3.1cm}L{2.6cm}L{1.8cm}L{3.7cm}@{}}
+\toprule Approach & What is known & Needs a message from the source & May abstain & What it chooses\\\midrule\endhead
+Acquisition of inputs, Bazhenova and Weske 2017$^\dagger$ & inputs are held or missing, no age & not stated & not stated & which inputs to acquire, by cost. The held score would count as known\\
+Probing, Khanna and Tan 2001$^\dagger$ & an interval for each input & not stated & not stated & probes of least cost for a required precision of a numeric function\\
+Policy leases, Kurni and Krishnamaneni 2026 & states that are compatible with leases & no, leases expire & yes & answer or abstain. Here it would abstain\\
+Re-evaluation, Pufahl et al.\ 2017$^\dagger$ & decision made and events & yes & not stated & when to decide again. Without an event, the approval stays\\
+Homeostasis, Roy et al.\ 2015 & local values, limits for remote ones & yes, sites watch limits & no & limits within which transactions need no synchronisation\\
+This paper, pull & envelope for each input and age & no & no$^\ddagger$ & the unique smallest fixed set, here the score\\\bottomrule
+\end{longtable}
+
+$^\ddagger$~If all reads hold at one instant and their number is not limited. With a time limit, pull may also end without an answer, as for 2 of the 4\,000 requests in Sect.~\ref{s:traces}.
+
+\section{Public tables}
+Repositories and commits: apache/incubator-kie 9abf04b, goldmansachs/jdmn 848ebe9, dmn-tck/tck 83608b1, camunda/camunda-bpm-platform ee4826e, camunda-consulting/camunda-7-code-examples c9ef30b, camunda/dmn-scala 23d2f08, bpmn-io/dmn-js 66290ad, apache/incubator-kie-examples 061b387, red6/dmn-check 986a303, camunda/camunda-bpm-examples 6c7f4c4, kiegroup/kogito-examples 447845c.
+
+\paragraph{Exclusions.} Each unreadable table is counted once, with the first reason found: expression in a cell 506, no inputs or no rules 73, Priority without an output order 33, output outside the order 6, two types in one column 2, comparison with a non-number 1, together 621. In addition, 10 files could not be read (5 with invalid paths, 5 with invalid XML). Two tables are duplicates if hit policy, domains, tests, outputs and default agree. Names are ignored. Of the 1\,526 readable tables, 464 are distinct. The next filters are applied in this order: a numeric input (290 remain), two inputs (179), two rules (174), two outcomes (172).
+
+\paragraph{Main sample.} The paper reports the 143 tables inside its model: the hit policy is never violated, all outputs are constants, and no input occurs twice. Of the 29 others, 17 violate their hit policy somewhere, 7 have an output that is an expression and 5 repeat an input. No table has two of these properties. Outputs that are expressions are kept as text: a rule that returns $x$ gives the same text for $x=1$ and $x=2$ but different values, so constancy on cells means less for them. The sample with all 172 tables is a sensitivity check.
+
+Share of situations in which the outcome is certain although one input is unknown:
+
+{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}[t]{@{}lrrrrr@{}}
+\toprule & \multicolumn{3}{c}{Main sample} & \multicolumn{2}{c}{All}\\
+Tables & Number & Mean & Median & Number & Mean\\\midrule
+All tables of the sample & 143 & 0.313 & 0.333 & 172 & 0.312\\
+\quad atoms of same effect merged & 143 & 0.333 & 0.333 & 172 & 0.327\\
+Rules: 2--3 & 47 & 0.399 & 0.500 & 56 & 0.416\\
+Rules: 4--6 & 66 & 0.324 & 0.333 & 82 & 0.307\\
+Rules: 7--20 & 27 & 0.162 & 0.115 & 29 & 0.163\\
+Rules: 21 and more & 3 & 0.079 & 0.114 & 5 & 0.089\\
+Unique & 46 & 0.319 & 0.333 & 66 & 0.319\\
+Any & 12 & 0.345 & 0.258 & 15 & 0.362\\
+First & 21 & 0.330 & 0.333 & 21 & 0.330\\
+Priority & 12 & 0.542 & 0.578 & 12 & 0.542\\
+Rule order, Output order & 14 & 0.261 & 0.113 & 14 & 0.261\\
+Collect (all forms) & 38 & 0.233 & 0.147 & 44 & 0.227\\\bottomrule
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}lrrrr@{}}
+\toprule & \multicolumn{3}{c}{Main sample} & All\\
+Repository & Number & Mean & Without it & Without it\\\midrule
+drools & 78 & 0.377 & 0.237 & 0.259\\
+camunda-7-code-ex. & 17 & 0.215 & 0.326 & 0.322\\
+dmn-scala & 14 & 0.276 & 0.317 & 0.315\\
+jdmn & 12 & 0.031 & 0.339 & 0.336\\
+tck & 8 & 0.487 & 0.303 & 0.296\\
+dmn-js & 7 & 0.323 & 0.313 & 0.312\\
+camunda-bpm-platform & 5 & 0.206 & 0.317 & 0.317\\
+camunda-bpm-examples & 1 & 0.200 & 0.314 & 0.312\\
+dmn-check & 1 & 0.100 & 0.315 & 0.313\\\bottomrule
+\end{tabular}}
+
+In the main sample, the outcome is certain in at least half of the situations for 42 tables and never for 28 (all: 48 and 30). The share falls with the number of rules. For the 58 Unique and Any tables of the main sample, certainty is visible in a matching rule in 18.0\,\% of the situations, against 32.4\,\% for the exact criterion. For the 81 such tables among all, it is 19.9 against 32.7\,\%. One repository provides 78 of the 143 tables. Without it, the mean is 23.7\,\%.
+
+\section{Lending model}
+Burden is instalment divided by disposable income. The source compares $k\cdot D>I$. For $D>0$ this is $I/D<k$. For $D\leq 0$ and $I>0$ the comparison is false, so burden is set to infinity. We assume $I>0$. \f{test_lending.py} compares the graphs with a direct transcription of the model on 60\,000 random applicants, with 18\,135 points exactly on an affordability threshold, 13\,180 with $D\leq 0$ and 691 new customers with risk score 130. No difference was found. The transcription covers the sum of the risk score, the Priority tables and $\nul$ as risk category.
+
+The compatibility kit contains two test files for this example, 0004 with the same tables and 0087 after Chapter~11 of the standard. The graphs and the transcription give all six expected results for Strategy and Routing, and the transcription gives the nine expected intermediate values. Two points deserve mention. First, an older sample output next to the file we use states a risk score of 90 for an applicant for whom the official test 0004 with identical tables expects 130. We get 130. Second, version 0087 has the interval $[120..130]$ instead of $[120..130)$ in the first risk table and thus no gap at 130. With this change, Strategy is certain in 61.0 instead of 60.4\,\% of the situations with one input unknown (every table on its own 11.0 instead of 10.8\,\%), and 2.035 instead of 2.064 inputs have to be read with several unknown. Routing does not use this table and is unchanged.
+
+If income, expenses, repayments and instalment come from different sources, reading the burden costs up to four reads, all of one version. The table counts it as one.
+
+\begin{table}[h]\caption{Several inputs unknown, each with probability one half. Mean numbers of inputs to read.}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule Decision & Boxes & Unknown & Exact $\Ess(B)$ & Pairs & Backwards & Each table alone\\\midrule
+Strategy & 3\,854 & 2.587 & 2.064 & 2.065 & 2.072 & 2.513\\
+Routing & 3\,969 & 3.548 & 2.008 & 2.008 & 2.010 & 3.362\\\bottomrule
+\end{tabular}\end{table}
+
+Certain without a read: Strategy 24.8\,\% (every table on its own 1.8\,\%), Routing 40.3\,\% (1.7\,\%). With one input unknown: Strategy 60.4 against 10.8\,\%, Routing 78.5 against 18.0\,\%. ``Backwards'' starts at the top decision and follows an intermediate outcome only if the table above depends on it within the sets of possible outcomes.
+
+\paragraph{The five deviations.} All belong to Strategy and have the same mask. Unknown: age and marital status. Known: unemployed, existing customer, burden exactly $3/5$ (three cases) or between $3/5$ and $7/10$ (two cases). $\Ess(B)=\{\text{marital status}\}$. Pair propagation returns age and marital status, one unnecessary read.
+
+\section{Histories}
+\begin{tabular}{@{}lrr@{}}
+\toprule Banks & 2008--2011 & 2024--2026\\\midrule
+Rows downloaded, all distinct pairs of bank and quarter & 128\,694 & 49\,243\\
+Banks, quarters & 8\,704, 16 & 4\,666, 11\\
+Rows with a missing ratio & 0 & 19\,346\\
+Rows with a negative, a zero ratio & 129, 1\,448 & 0, 460\\
+Rows and banks kept & 127\,117, 8\,597 & 29\,437, 3\,024\\
+First test quarter & 2010-03-31 & 2025-09-30\\
+Decisions in the test period & 60\,998 & 12\,582\\
+Pairs of consecutive quarters & 53\,066 & 9\,835\\
+Pairs with a changed outcome & 1\,008 & 21\\\bottomrule
+\end{tabular}
+
+The 49\,243 rows and the 3\,024 banks thus belong to different stages. We suppose that most missing ratios of the later period belong to banks that report under the community bank leverage ratio framework, but have not checked this. The 12\,582 decisions are the rows of the five test quarters (2\,668, 2\,629, 2\,546, 2\,442, 2\,297). Decisions, pairs and changes are different units: 21 changed pairs, and 8 or 11 wrong decisions.
+
+\paragraph{Later period, additional observation.} Pull with $\alpha=0.02$: 8 wrong decisions, 1.13 reads. TTL of two quarters: 11 wrong decisions, 2.43 reads. The read budgets differ and the counts are small, so this confirms nothing. All settings are in Table~\ref{t:24}.
+
+\paragraph{Rows with a ratio of zero or below.} We cannot tell errors from genuine values. Pull with $\Ess(B)$, $\alpha=0.02$: without them 19 wrong (0.031\,\%, 1.263 reads), with the negative ones 24 (0.039\,\%, 1.285), with all 22 (0.036\,\%, 1.275).
+
+\paragraph{Air quality.} 12 stations, 35\,064 hours, 2013-03-01 to 2017-02-28, test from 2015-03-01. Values in $\mu$g/m$^3$ are converted at 25\,$^\circ$C and 1\,atm with a molar volume of 24.45\,l. Averages need 75\,\% of the hours. Then digits are cut off, as the index prescribes. A decision is requested in every hour for which all six averages exist. The 199\,377 decisions form 2\,218 segments without a missing hour (12 of them start at the first test hour), which leaves 197\,159 pairs of consecutive hours. A missing hour does not reset the cache: ages go on, and nothing is charged. The first request of a station reads all inputs. The breakpoints are those of 40 CFR part 58, appendix G, as in force on 1 January 2026, archived as \f{tables/aqi_2024.dmn}. The capital tables are \f{tables/pca_2008.dmn} and \f{tables/pca_2024.dmn}.
+
+\begin{tabular}{@{}lrll@{}}
+\toprule Pollutant & Hours averaged & Unit, digits & First value of each category above Good\\\midrule
+PM$_{2.5}$ & 24 & $\mu$g/m$^3$, 1 & 9.1, 35.5, 55.5, 125.5, 225.5\\
+PM$_{10}$ & 24 & $\mu$g/m$^3$, 0 & 55, 155, 255, 355, 425\\
+O$_3$ & 8 & ppm, 3 & 0.055, 0.071, 0.086, 0.106 $^{a}$\\
+CO & 8 & ppm, 1 & 4.5, 9.5, 12.5, 15.5, 30.5\\
+SO$_2$ & 1 & ppb, 0 & 36, 76, 186 $^{b}$\\
+NO$_2$ & 1 & ppb, 0 & 54, 101, 361, 650, 1250\\\bottomrule
+\end{tabular}
+
+$^{a}$~The category above needs 1-hour values and is left out. $^{b}$~Higher categories need 24-hour values and are left out.
+
+\section{Learned envelopes}
+A group is an input, an age and a decile of the cached value. Banks: 210 groups, ages 1 to 7 quarters, median 3\,217 pairs, none below 30. Air quality: 2\,832 groups, ages 1 to 48 hours, 48 with fewer than 30 pairs. Such groups and ages that were not learned have an unbounded envelope. Pairs that cross the end of the learning period are not used. For air quality, the pairs start at every third hour. The interval is extended to contain ``no change''. This concerns only air quality, 82 groups at $\alpha=0.2$, 38 at $0.1$ and none from $0.05$ on.
+
+\paragraph{Does the extension matter?} In general it does. For $x\geq 1$ with cached value $0$ and learned changes in $[1,2]$, the box $[1,2]$ is safe, and the extended box $[0,2]$ is not and asks for a read. Taking the answer from a point of the box does not remove this difference. In the replay it hardly matters, because the box nearly always meets the same atoms with and without the extension (\f{widening.py}):
+
+\begin{center}\footnotesize\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule & Stale & \multicolumn{2}{c}{Without extension excluded} & Boxes with & Other answer & Other & Reads with,\\
+Air quality & inputs & cached value & cached atom & other atoms & to ``safe?'' & $\Ess(B)$ & without\\\midrule
+$\alpha=0.2$ & 1\,196\,190 & 24\,619 & 563 & 563 & 0 & 3 & 97\,825, 97\,828\\
+$\alpha=0.1$ & 1\,196\,190 & 5\,580 & 13 & 13 & 0 & 0 & 136\,490, 136\,490\\
+$\alpha\leq 0.05$ & 1\,196\,190 & 0 & 0 & 0 & 0 & 0 & equal\\\bottomrule
+\end{tabular}\end{center}
+The comparison is made along the run with the extension. The last column belongs to two separate runs. They make the same number of errors for every $\alpha$. For the banks, no learned interval excluded the cached value.
+
+\begin{table}[h]\caption{How often envelopes and boxes fail. Pull with $\Ess(B)$ at once. Before each request the current values are compared with the envelopes. Percentages: (a)~of stale inputs, value outside the envelope, (b)~of stale inputs, value outside the atoms of the box, (c)~of all decisions, some input outside its atoms, (d)~the same among decisions without a read, (e)~sum over inputs of the rates among decisions without a read. (d) and (e) are given for the numeric envelope and for its atoms. The two columns (e) are the two bounds of Sect.~3, the wrong decisions without a read stay below both.}\label{t:env}
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}
+\toprule & & Stale & & & & Without & \multicolumn{2}{c}{Envelope} & \multicolumn{2}{c}{Atoms} & \multicolumn{2}{c}{Wrong} & Values read & Boxes & Extra\\
+Case & $\alpha$ & inputs & (a) & (b) & (c) & a read & (d) & (e) & (d) & (e) & no read & after read & outside & again & reads\\\midrule
+\tin{tab_envelopes}\bottomrule
+\end{tabular}\end{table}
+
+The program stops if an answer is wrong although every input that was not read lies in its atoms. This never happened. At $\alpha=0$ the envelope covers the extremes of the past and not those of the future.
+
+\paragraph{The outlier of ``inputs judged alone''.} At $\alpha=0.002$ and $0$, one station (Tiantan) has 9\,506 wrong decisions, the other eleven between 6 and 37 each. From the ninth month of the test on, each input alone seems harmless there, so nothing is read and the wrong outcome stays. This is the failure of tolerances per input described in Sect.~3. It does not affect the joint check.
+
+\section{Comparison with expiry times}\label{s:ttl}
+\paragraph{Algorithm.} The same for one TTL and for vectors. (1)~The first request of a bank or station reads all inputs. These reads are charged. (2)~Input $i$ is read again at the first request at which at least $k_i-\lfloor u_i k_i\rfloor$ steps have passed. (3)~From then on it is read at the first request at which its age is at least $k_i$. Ages go on during a gap, and nothing is read in a gap. The random numbers $u_i\in[0,1)$ shorten the first period, so that not all banks expire at the same time. \emph{Common phase}: one number for each bank or station, $u_i=u$. \emph{Independent phases}: one number for each input. For the banks, the first reads are a large part of all reads, because a history has at most eight quarters. With a common phase, one TTL of $k$ steps and the vector $(k,\dots,k)$ are the same policy. With independent phases they are not. \f{test_replay.py} checks this on 4\,000 random settings for a complete history and one with a missing quarter, and on the real histories for all $k$: every counter of every bank or station and time block is equal. For the banks, this is the whole test period. For air quality, it is only the first 3\,000 hours of the test (2015-03-01 to 2015-07-03, all 12 stations, 33\,897 decisions, blocks of 730 hours), so its error counts are not those of the main run. One TTL of 8 quarters on all banks:
+
+\begin{tabular}{@{}lrrr@{}}
+\toprule Program & Reads & Calls & Wrong\\\midrule
+One TTL, $k=8$ & 43\,719 & 14\,573 & 1\,567\\
+Vector $(8,8,8)$, common phase & 43\,719 & 14\,573 & 1\,567\\
+Vector $(8,8,8)$, independent phases & 43\,739 & 25\,465 & 1\,397\\\bottomrule
+\end{tabular}
+
+Steps with a read, and which of the three inputs are read, in one history of 16 steps with $k=8$. Common phase: 0 (111), 4 (111), 12 (111). Independent phases: 0 (111), 1 (001), 4 (100), 8 (010), 9 (001), 12 (100). With step 5 missing, common phase: 0 (111), 4 (111), 12 (111). With step 4 missing, at which the first period ends: 0 (111), 5 (111), 13 (111). Independent phases spread nearly the same number of reads over more calls. For the banks, they also make fewer errors at long expiry times. The common phase is used in the paper, unless stated otherwise. Table~\ref{t:phase} shows that the comparison hardly depends on the rule or on the random numbers.
+
+Banks: all 216 combinations of expiry times on a grid were evaluated in the learning period, for each of the two rules. Air quality: 1\,285 combinations by coordinate descent (independent phases: 1\,327), of which 8 descents were cut off by a limit, so better ones may exist. Settings on the lower convex hull in the learning period are kept: 9 for the banks and 26 for air quality. This list is fixed before the test. A mixture is implemented by giving each bank or station one of two settings at random. Its \emph{expected} number of reads and errors lies on the straight line between them. The number reached in one assignment of 12 stations can differ.
+
+\paragraph{What is fixed when.} In Table~\ref{t:pair}, the two neighbours are those next to pull in the order of the reads in the \emph{test} period, and the share is chosen so that the expected test reads are equal. So the settings are chosen in the learning period, but the weight is not, and this is a comparison at equal cost and not a forecast. Table~\ref{t:fix} has two controls (\f{prospective.py}). \emph{Fixed}: neighbours and share come from the learning period alone, such that the mixture has as many reads there as pull has there. In the test, reads and errors may then both differ. \emph{Hindsight}: among all pairs of kept settings, the pair with the fewest test errors at the test reads of pull. No mixture of two kept settings can do better, but nobody could have chosen it in advance.
+
+\begin{table}[h]\caption{Tuned TTLs at the same average number of reads as pull with $\Ess(B)$. Neighbours: vector, reads, wrong (\%). Share: of the dearer neighbour. pp: percentage points. Intervals: 2\,000 paired bootstrap samples of banks, stations or months. The interpolation is repeated in each, and the reads of pull were within the range of the TTLs in all 2\,000 samples of every row. Zero: samples without an error of our method, where the ratio is infinite. Settings with fewer reads than the cheapest tuned TTL are left out.}\label{t:pair}
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrllrrrlllr@{}}
+\toprule Case & $\alpha$ & Reads & Wrong & Cheaper neighbour & Dearer neighbour & Share & TTL wrong & Ratio & Entities & Difference (pp) & Ratio, months & Zero\\\midrule
+\tin{tab_paired}\bottomrule
+\end{tabular}}\end{table}
+
+\begin{table}[h]\caption{Mixtures fixed in the learning period, and the best ones in hindsight. Learning: reads of pull in the learning period, with envelopes learned on other entities. The mixture has the same number of reads there. Ratio: errors of the mixture to those of pull in the test. Banks at $\alpha=0.2$: pull has fewer reads than every TTL.}\label{t:fix}
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrllrrrrlrr@{}}
+\toprule & & \multicolumn{3}{c}{Pull, $\Ess(B)$} & \multicolumn{7}{c}{Mixture fixed in the learning period, test results} & \multicolumn{2}{c}{Hindsight}\\
+Case & $\alpha$ & Learning & Reads & Wrong & Cheaper setting & Dearer setting & Share & Reads & Wrong & Ratio & Interval & Wrong & Ratio\\\midrule
+\tin{tab_fixed}\bottomrule
+\end{tabular}}\end{table}
+
+At $\alpha=0.02$, the fixed mixture makes 13.2 (banks) and 15.4 (air quality) times as many errors as pull. For the banks it has more reads than pull (1.400 against 1.263), for air quality fewer (0.965 against 1.017). In hindsight, the ratios are 20.3 and 14.2. The order of the settings by errors in the learning period does not always hold in the test, which is why some hindsight values for air quality are smaller than those of Table~\ref{t:pair}.
+
+Leaving out one station at a time, the ratio of Table~\ref{t:pair} at $\alpha=0.02$ stays between 13.6 and 15.0.
+
+\begin{table}[h]\caption{Influence of the phases. Wrong decisions (\%) of TTLs at the same number of reads as pull with $\Ess(B)$, and their ratio to pull. Other draws: smallest and largest value for nine other seeds. Rows as in Table~\ref{t:pair}.}\label{t:phase}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrl@{}}
+\toprule & & One & \multicolumn{3}{c}{Tuned, common phase} & \multicolumn{4}{c}{Tuned, independent phases}\\
+Case & $\alpha$ & TTL & wrong & other draws & ratio & wrong & other draws & ratio & interval\\\midrule
+\tin{tab_phases}\bottomrule
+\end{tabular}\end{table}
+
+\begin{table}[h]\caption{Settings chosen in the learning period only, for a target error. Envelopes for the choice were learned on other entities. Test results: wrong (\%), reads.}
+\begin{tabular}{@{}llllll@{}}
+\toprule Case & Target & Tuned TTL & Pull, $\Ess(B)$ & Column thresholds & Distance rule\\\midrule
+Banks & 3\,\% & 2.569, 0.717 & 0.971, 0.506 ($\alpha=0.2$) & 0.974, 0.522 & 1.121, 0.454\\
+Banks & 1\,\% & 0.284, 1.478 & 0.425, 0.683 ($\alpha=0.1$) & 0.430, 0.689 & 0.095, 0.982\\
+Banks & 0.3\,\% & 0.284, 1.478 & 0.031, 1.263 ($\alpha=0.02$) & 0.031, 1.263 & 0.044, 1.565\\
+Banks & 0.1\,\% & 0.284, 1.478 & 0.023, 1.480 ($\alpha=0.01$) & 0.023, 1.480 & 0.008, 2.084\\
+Air quality & 3\,\% & 1.597, 1.529 & 2.193, 0.685 ($\alpha=0.1$) & 1.166, 1.331 & 3.620, 2.448\\
+Air quality & 1\,\% & 0.986, 1.695 & 0.961, 0.842 ($\alpha=0.05$) & 0.554, 1.663 & target not reached\\
+Air quality & 0.3\,\% & 0.178, 2.318 & 0.272, 1.017 ($\alpha=0.02$) & 0.223, 2.001 & target not reached\\
+Air quality & 0.1\,\% & 0.063, 2.600 & 0.028, 1.452 ($\alpha=0.002$) & 0.106, 2.247 & target not reached\\\bottomrule
+\end{tabular}\end{table}
+
+For a target of 0.3\,\% on air quality, pull reads less but errs more than the tuned TTLs (0.272 against 0.178\,\%, 1.017 against 2.318 reads). This experiment therefore does not confirm the ratio at equal reads. It shows two different points of the trade-off. A target is not a guarantee for the test either: the tuned TTLs chosen for 0.1\,\% on the banks make 0.284\,\% errors there.
+
+\paragraph{Errors of different cost.} Let a wrong outcome that is better than the true one cost $\lambda$ and any other wrong outcome $1$. For air quality at $\alpha=0.02$, reading $\Ess(B)$ at once costs $199\lambda+343$ and one by one $215\lambda+321$. For $\lambda>22/16=1.375$ the first is better, for smaller $\lambda$ the second. For the banks, all but one of the 19 errors of pull are of this kind. The tables below give both numbers for every setting, so other weights can be tried.
+
+\section{All settings}
+The parameter is $k$ for one TTL, $\alpha$ for envelopes, $c$ for the distance rule and the vector of expiry times for tuned TTLs. Calls: share of decisions with a read. Rounds: rounds of reads in sequence. Too good: wrong outcomes better than the true one. Calls are the only cost if one request returns all inputs. For our data this fits the records: one report of a bank contains all ratios, and one record of a station all pollutants. Whether it holds for the sources of a real process has to be checked. The tables contain all settings without errors, which Fig.~2 cannot show.
+
+{\scriptsize\setlength{\tabcolsep}{4pt}\begin{longtable}{@{}llrrrrlr@{}}
+\caption{Banks, 2010--2011.}\label{t:08}\\\toprule Policy & Parameter & Reads & Calls & Rounds & Wrong & Wrong (\%) [95\,\%] & Too good\\\midrule\endhead\bottomrule\endfoot
+\tin{tab_all_fdic08}\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{4pt}\begin{longtable}{@{}llrrrrlr@{}}
+\caption{Air quality.}\label{t:aq}\\\toprule Policy & Parameter & Reads & Calls & Rounds & Wrong & Wrong (\%) [95\,\%] & Too good\\\midrule\endhead\bottomrule\endfoot
+\tin{tab_all_beijing}\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{4pt}\begin{longtable}{@{}llrrrrlr@{}}
+\caption{Banks, 2025--2026, additional observation.}\label{t:24}\\\toprule Policy & Parameter & Reads & Calls & Rounds & Wrong & Wrong (\%) [95\,\%] & Too good\\\midrule\endhead\bottomrule\endfoot
+\tin{tab_all_fdic24}\end{longtable}}
+
+\section{Running time}
+Generated tables with 60 cut points per input (overlapping ones: 20) and four outputs. One process per table, six at a time, on a machine with 8 cores (AMD64 Family 25 Model 117, Windows, Python 3.14.0). Each call is timed after a warm-up call. Every box of either kind is measured three times, and the smallest value counts. So the 95\,\% values of narrow and wide boxes are the same kind of number: a quantile over boxes, not over repeated calls. 60 boxes of each kind, 30 for diagrams. For \emph{overlap} (hit policy First), the times are those of queries on the finished diagram, for the others those of the direct algorithm. Whenever both were run, they gave the same essential inputs.
+
+\begin{table}[h]\caption{\emph{full}: rules cover everything. \emph{gaps}: 10\,\% of the rules removed. \emph{almost}: one rule removed. $E$: share of rules that the direct algorithm discards at the first input (narrow boxes). A diagram marked $>$20\,s was stopped, with the number of nodes at that moment. The list of boxes is counted, not built. Peak: memory of the construction, measured in a second run for every diagram that was finished. Queries on the diagram with 8\,972 nodes were not timed.}\label{t:time}
+\centering\scriptsize\setlength{\tabcolsep}{2.4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}
+\toprule & & & \multicolumn{3}{c}{Narrow (ms)} & \multicolumn{3}{c}{Wide (ms)} & \multicolumn{2}{c}{Rules met} & & \multicolumn{4}{c}{Diagram}\\
+Kind & Inputs & Rules & median & 95\,\% & max & median & 95\,\% & max & narrow & wide & $E$ & Time & Nodes & Boxes & Peak (MB)\\\midrule
+\tin{tab_time}\bottomrule
+\end{tabular}}\end{table}
+
+The time of narrow boxes is dominated by the scan over all rules: more rules pass the first input with seven inputs, but fewer meet the whole box.
+
+\paragraph{List of boxes and diagram.} Table with $k$ pairs of Boolean inputs (Sect.~4):
+
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule Pairs $k$ & 1 & 2 & 5 & 8 & 10\\\midrule
+Boxes with outcome $\nul$ & 2 & 4 & 32 & 256 & 1\,024\\
+Boxes in the list & 3 & 7 & 63 & 511 & 2\,047\\
+Nodes, inputs of a pair adjacent & 4 & 6 & 12 & 18 & 22\\
+Nodes, first inputs before second ones & 4 & 8 & 64 & 512 & 2\,048\\\bottomrule
+\end{tabular}
+
+The lower bound $2^k$ is proved in Lean (\f{Staleness.two_pow_le_boxes}). The numbers of nodes are measured for $k\leq 10$.
+
+\section{Tests, seeds and files}
+\begin{longtable}{@{}L{3.7cm}L{1.6cm}L{10.6cm}@{}}
+\toprule File & Seed & What it does\\\midrule\endhead
+\f{test_core.py} & 1 & 4\,000 random tables, hit policies in turn, up to four inputs, four random boxes each. Safety, $\Ess$, smallest set and useless reads against enumeration. Lifetime for the 872 tables with only continuous numeric inputs: closed form against a scan of all critical times and the midpoints between them, which is complete because the box changes only at critical times. At $t=T$: 226 still certain, 289 uncertain, 357 infinite.\\
+\f{unique_direct.py} & 2 & 6\,000 Unique tables, 24\,000 boxes, Theorem~3 against the diagram.\\
+\f{drg.py} & 4 & 5\,000 random graphs, 15\,000 boxes. 8\,424 results for trees, all exact. 6\,576 for graphs with sharing, 113 with an unnecessary input, none with a missing one.\\
+\f{test_semantics.py} & 3, 6 & Sect.~\ref{s:support}.\\
+\f{test_protocol.py} & 8, 9, 10 & Sect.~\ref{s:traces}, reads that take time, push protocol with and without delay, zones that overtake each other, selector, sharing example, pairs table.\\
+\f{test_lending.py} & 12 & Lending graphs against a transcription.\\
+\f{test_tck.py} & & Expected results of the DMN compatibility kit, lending examples, deliberate mistakes (Sect.~\ref{s:support}).\\
+\f{corpus.py}, \f{lending.py} & 9, 10 & Sects.~7.1 and 7.2.\\
+\f{test_replay.py} & 1, 5 & One TTL against vectors of equal expiry times, with common and independent phases (Sect.~\ref{s:ttl}).\\
+\f{replay.py} & 5, 11 & Sect.~7.3. Raw counts per entity in \f{results/raw_*.npz}.\\
+\f{tuned_ttl.py} & 5, 21--29 & Tuned expiry times, both phase rules, nine other draws.\\
+\f{select_setting.py} & & Choice of settings in the learning period.\\
+\f{prospective.py} & 12 & Mixtures fixed in the learning period, and in hindsight.\\
+\f{widening.py} & & Effect of the extension of the envelopes.\\
+\f{compare.py} & 12 & Paired comparison, envelope failures.\\
+\f{scale.py} & name of the row & Running time.\\
+\f{report.py} & & Figure 2 and the tables of this supplement.\\
+\f{lean/check.sh} & & Proofs. Logs in \f{lean/logs/}: clean build with the axioms of each statement, replay of all modules in the kernel (Sect.~\ref{s:lean}), and a file with \f{sorry}, an own axiom and \f{native_decide}, which the audit rejects with a non-zero exit code.\\\bottomrule
+\end{longtable}
+
+\section{Machine-checked proofs}\label{s:lean}
+All data below come from one run of \f{lean/check.sh}.
+
+\begin{tabular}{@{}lll@{}}
+Lean & 4.37.1 & commit \f{6be762c4573d467cf3159beda61a8e74cc269a36}\\
+Mathlib & v4.37.1 & commit \f{58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}
+\end{tabular}
+
+The script rebuilds the project from scratch, replays every module in the kernel with \f{leanchecker} and stops with an error if a check fails.
+
+\paragraph{Two lists of modules.} The axiom audit covers the 15 modules with definitions and proofs, 1\,574 declarations: \f{Basic}, \f{Graph}, \f{Machine}, \f{PolyTime}, \f{Circuit}, \f{Symbolic}, \f{SymbolicPoly}, \f{CookLevin}, \f{Tables}, \f{Counting}, \f{UniqueAlg}, \f{Hardness}, \f{GraphAlg}, \f{Protocol}, \f{Paper}. The kernel replay covers these 15 and, as the 16th, \f{Audit}. This module contains the audit itself. It imports the others and runs while it is compiled, so it cannot list itself. It contains no theorem.
+
+\paragraph{Axioms.} Output of the audit: \emph{1574 declarations in 15 modules checked, only the axioms [propext, Classical.choice, Quot.sound] are used}. Statement by statement:
+
+\begin{tabular}{@{}L{4.2cm}L{8.2cm}L{3.4cm}@{}}
+\toprule In the paper & Lean, \f{Staleness.Paper.} & Axioms\\\midrule
+Proposition 1 & \f{proposition_1}, \f{proposition_1_reuse} & none\\
+Proposition 2 & \f{proposition_2} & the three\\
+Theorem 1, Corollary 1 & \f{theorem_1}, \f{corollary_1a}, \f{corollary_1b} & the three\\
+Theorem 2 & \f{theorem_2} & the three\\
+Theorems 3 and 4, P = NP & \f{theorem_3}, \f{theorem_4}, \f{remark_4} & the three\\
+Theorem 5 (a) to (d) & \f{theorem_5a}, \f{theorem_5b}, \f{theorem_5c}, \f{theorem_5d} & the three\\\midrule
+ & \f{Staleness.} & \\
+Selector, bound $2^k$ & \f{selector}, \f{two_pow_le_boxes} & the three\\
+One round needs one instant & \f{one_round_needs_one_instant} & the three\\
+Uncertain envelopes & \f{wrong_and_reused_le}, \f{wrong_given_reused_le} & the three\\
+Cook--Levin & \f{sat3_hard} & the three\\\bottomrule
+\end{tabular}
+
+\paragraph{Signatures.} \f{box B} is the product of the sides, \f{afterRead B S cur} is \f{B} with the sides in \f{S} replaced by the values of \f{cur}.
+{\footnotesize\begin{verbatim}
+def Safe (f) (B) : Prop := ∀ p ∈ box B, ∀ q ∈ box B, f p = f q
+theorem proposition_1 (f) (B) (hB : (box B).Nonempty) : (∃ o, ∀ x ∈ box B, f x = o) ↔ Safe f B
+theorem proposition_1_reuse (f) (B) (hB : Safe f B) {cur} (hcur : cur ∈ box B) : ∀ z ∈ box B, f z = f cur
+theorem proposition_2 [Finite ι] (f) (B) (S : Set ι) (cur) :
+  ((∀ i ∉ S, cur i ∈ B i) → Safe f (afterRead B S cur) → ∀ z ∈ box (afterRead B S cur), f z = f cur) ∧
+  (cur ∈ box B → Ess f B ⊆ S → Safe f (afterRead B S cur))
+theorem one_round_needs_one_instant : ∃ f B B' cur, (∀ i, B i ⊆ B' i) ∧ Ess f B ⊆ {false} ∧
+  cur ∈ box B ∧ cur ∈ box B' ∧ Safe f (afterRead B {false} cur) ∧ ¬ Safe f (afterRead B' {false} cur)
+theorem wrong_and_reused_le (μ : Measure Ω) (f) (U : Set Ω) (B : Ω → ∀ i, Set (D i)) (z X : Ω → ∀ i, D i)
+  (hU : ∀ ω ∈ U, Safe f (B ω) ∧ z ω ∈ box (B ω)) :
+  μ (U ∩ {ω | f (X ω) ≠ f (z ω)}) ≤ ∑ i, μ (U ∩ {ω | X ω i ∉ B ω i})
+theorem wrong_given_reused_le (μ : Measure Ω) (f) {U : Set Ω} (hmeas : MeasurableSet U)
+  (B : Ω → ∀ i, Set (D i)) (z X : Ω → ∀ i, D i) (hU : ∀ ω ∈ U, Safe f (B ω) ∧ z ω ∈ box (B ω)) :
+  μ[|U] {ω | f (X ω) ≠ f (z ω)} ≤ ∑ i, μ[|U] {ω | X ω i ∉ B ω i}
+\end{verbatim}}
+In the last two theorems, the box \f{B}, the point \f{z} at which the table is evaluated and the current input \f{X} are functions on one space $\Omega$, so they may depend on each other in any way. In particular, the event $U$ of an answer without a read may be selected by the box. No independence is assumed. The sides \f{B} may be the envelopes or the sets of atoms that they meet. This gives the two bounds of Sect.~3, and the one with atoms is the smaller one. The theorems hold for any measure. The reading as probabilities needs a probability space and $P(U)>0$. For $P(U)=0$, Mathlib defines the conditional measure as zero, and the inequality reads $0\leq 0$ and says nothing about the envelopes.
+
+\paragraph{Cost in the WHILE language.} Data are binary trees. The size of a tree is the number of nodes \emph{of the unfolded tree}, $|(a,b)|=|a|+|b|+1$. A subtree that occurs twice is counted twice, as if it were copied. The model has no pointers and gives no discount for sharing. The statement \f{cons p q} costs the sum of the costs of \f{p} and \f{q} plus one, and returning a value costs its size. So $x\leftarrow(x,x)$ costs $2|x|+1$. If this is repeated $t$ times, the tree has more than $2^t$ nodes, and the cost is also more than $2^t$. The theorem \f{Run.size_le} states this in general: the size of the output is at most the time. A program of polynomial time can therefore never hold a tree of more than polynomial unfolded size. An implementation with shared subtrees may be faster, but we do not use this.
+
+There is no built-in test for the equality of two trees. A condition can only ask whether a value is \f{nil}. Comparisons of numbers and lists are programs with loops and are charged like all others. Outputs are encoded in the same way as inputs, as trees: a list is a chain of pairs, and a number is a list of as many \f{nil}, that is, unary. As the size of the output counts, a function with a long output is not cheap. The cell counts of Theorem~3 are computed in binary.
+
+A Turing machine can store a tree as a string of a length proportional to its unfolded size and copy or test it in polynomial time in this size. In the other direction, a tape is a pair of lists. This argument is standard but not formalised. If it were wrong, Theorems 3 to 5 would still hold for the classes defined by this language. \f{lean/README.md} relates every statement and proof to the printed one.
+\end{document}

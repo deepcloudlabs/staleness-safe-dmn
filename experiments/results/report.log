@@ -1,0 +1,95 @@
+fdic08 decisions 60998 changes 1008 / 53066 regions 20
+  once     a=0.05   reads 0.956 error 0.174%  ttl 1.929%  tuned 1.287%  tuned reads for same error 1.8105579028640957
+  once     a=0.02   reads 1.263 error 0.031%  ttl 1.372%  tuned 0.633%  tuned reads for same error 2.5293857075273793
+  once     a=0.01   reads 1.480 error 0.023%  ttl 1.092%  tuned 0.283%  tuned reads for same error 2.593910182847525
+  once     a=0.002  reads 2.155 error 0.003%  ttl 0.527%  tuned 0.100%  tuned reads for same error 2.9419871689782178
+  adaptive a=0.05   reads 0.925 error 0.172%  ttl 2.004%  tuned 1.389%  tuned reads for same error 1.8155241559682846
+  adaptive a=0.02   reads 1.233 error 0.048%  ttl 1.418%  tuned 0.682%  tuned reads for same error 2.4405905580042435
+  adaptive a=0.01   reads 1.453 error 0.030%  ttl 1.127%  tuned 0.324%  tuned reads for same error 2.5382652224796933
+  adaptive a=0.002  reads 2.130 error 0.005%  ttl 0.543%  tuned 0.105%  tuned reads for same error 2.912980753467327
+  all      a=0.05   reads 1.269 error 0.154%  ttl 1.364%  tuned 0.623%  tuned reads for same error 1.8885974403532357
+  all      a=0.02   reads 1.653 error 0.030%  ttl 0.868%  tuned 0.226%  tuned reads for same error 2.5382652224796933
+  all      a=0.01   reads 1.969 error 0.023%  ttl 0.644%  tuned 0.138%  tuned reads for same error 2.593910182847525
+  all      a=0.002  reads 2.629 error 0.000%  ttl 0.232%  tuned 0.021%  tuned reads for same error 3.0
+beijing decisions 199377 changes 11602 / 197159 regions 307
+  once     a=0.05   reads 0.842 error 0.961%  ttl 16.181%  tuned 5.060%  tuned reads for same error 1.7091249645329765
+  once     a=0.02   reads 1.017 error 0.272%  ttl 13.120%  tuned 3.858%  tuned reads for same error 2.2466635517689553
+  once     a=0.01   reads 1.151 error 0.125%  ttl 11.825%  tuned 3.246%  tuned reads for same error 2.3497403937073504
+  once     a=0.002  reads 1.452 error 0.028%  ttl 8.912%  tuned 1.933%  tuned reads for same error 2.920945668835345
+  adaptive a=0.05   reads 0.799 error 0.950%  ttl 16.937%  tuned 5.530%  tuned reads for same error 1.7153249486243607
+  adaptive a=0.02   reads 0.938 error 0.269%  ttl 14.501%  tuned 4.342%  tuned reads for same error 2.248940905465981
+  adaptive a=0.01   reads 1.034 error 0.142%  ttl 12.961%  tuned 3.757%  tuned reads for same error 2.3396754700415605
+  adaptive a=0.002  reads 1.243 error 0.030%  ttl 10.932%  tuned 2.844%  tuned reads for same error 2.898344496954166
+  all      a=0.05   reads 3.340 error 0.461%  ttl 2.563%  tuned -  tuned reads for same error 2.1031902688563187
+  all      a=0.02   reads 3.789 error 0.200%  ttl 2.131%  tuned -  tuned reads for same error 2.3013200404975787
+  all      a=0.01   reads 4.096 error 0.098%  ttl 1.835%  tuned -  tuned reads for same error 2.4404249373785647
+  all      a=0.002  reads 4.778 error 0.021%  ttl 1.178%  tuned -  tuned reads for same error 2.9797087157264106
+fdic24 decisions 12582 changes 21 / 9835 regions 35
+  once     a=0.05   reads 0.987 error 0.064%  ttl -  tuned -  tuned reads for same error 2.14642611137604
+  once     a=0.02   reads 1.135 error 0.064%  ttl -  tuned -  tuned reads for same error 2.14642611137604
+  once     a=0.01   reads 1.255 error 0.064%  ttl -  tuned -  tuned reads for same error 2.14642611137604
+  once     a=0.002  reads 1.711 error 0.032%  ttl 0.126%  tuned 0.097%  tuned reads for same error 2.1182641869337147
+  adaptive a=0.05   reads 0.987 error 0.064%  ttl -  tuned -  tuned reads for same error 2.14642611137604
+  adaptive a=0.02   reads 1.131 error 0.064%  ttl -  tuned -  tuned reads for same error 2.14642611137604
+  adaptive a=0.01   reads 1.252 error 0.064%  ttl -  tuned -  tuned reads for same error 2.14642611137604
+  adaptive a=0.002  reads 1.706 error 0.032%  ttl 0.127%  tuned 0.098%  tuned reads for same error 2.1182641869337147
+  all      a=0.05   reads 1.055 error 0.064%  ttl -  tuned -  tuned reads for same error 2.14642611137604
+  all      a=0.02   reads 1.320 error 0.064%  ttl -  tuned -  tuned reads for same error 2.14642611137604
+  all      a=0.01   reads 1.591 error 0.048%  ttl 0.150%  tuned 0.113%  tuned reads for same error 2.4860647485826313
+  all      a=0.002  reads 2.183 error 0.032%  ttl 0.091%  tuned 0.025%  tuned reads for same error 2.1182641869337147
+fdic08 all 0.02 reads 1.65 calls 0.55 error 0.030 [0.015, 0.047]
+fdic08 once 0.02 reads 1.26 calls 0.65 error 0.031 [0.016, 0.049]
+fdic08 adaptive 0.02 reads 1.23 calls 0.65 error 0.048 [0.026, 0.074]
+fdic08 single 0.02 reads 1.23 calls 0.64 error 0.161 [0.111, 0.221]
+fdic08 column 0.02 reads 1.26 calls 0.65 error 0.031 [0.016, 0.049]
+fdic08 all 0 reads 3.00 calls 1.00 error 0.000 [0.000, 0.000]
+fdic08 once 0 reads 2.78 calls 1.00 error 0.000 [0.000, 0.000]
+fdic08 adaptive 0 reads 2.76 calls 1.00 error 0.000 [0.000, 0.000]
+fdic08 single 0 reads 2.76 calls 0.99 error 0.136 [0.088, 0.192]
+fdic08 column 0 reads 2.78 calls 1.00 error 0.000 [0.000, 0.000]
+fdic08 distance 0.02 reads 0.56 calls 0.27 error 0.492 [0.402, 0.597]
+beijing all 0.02 reads 3.79 calls 0.63 error 0.200 [0.154, 0.246]
+beijing once 0.02 reads 1.02 calls 0.67 error 0.272 [0.221, 0.324]
+beijing adaptive 0.02 reads 0.94 calls 0.69 error 0.269 [0.220, 0.319]
+beijing single 0.02 reads 0.88 calls 0.69 error 0.625 [0.530, 0.723]
+beijing column 0.02 reads 2.00 calls 0.94 error 0.223 [0.180, 0.268]
+beijing all 0 reads 5.42 calls 0.90 error 0.005 [0.002, 0.009]
+beijing once 0 reads 2.06 calls 0.91 error 0.008 [0.004, 0.011]
+beijing adaptive 0 reads 1.65 calls 0.91 error 0.008 [0.005, 0.012]
+beijing single 0 reads 1.47 calls 0.87 error 4.838 [0.066, 14.382]
+beijing column 0 reads 3.80 calls 1.00 error 0.006 [0.002, 0.009]
+beijing distance 0.02 reads 0.00 calls 0.00 error 77.839 [73.269, 82.356]
+fdic24 all 0.02 reads 1.32 calls 0.33 error 0.064 [0.016, 0.134]
+fdic24 once 0.02 reads 1.13 calls 0.33 error 0.064 [0.016, 0.134]
+fdic24 adaptive 0.02 reads 1.13 calls 0.33 error 0.064 [0.016, 0.134]
+fdic24 single 0.02 reads 1.13 calls 0.33 error 0.064 [0.016, 0.134]
+fdic24 column 0.02 reads 1.13 calls 0.33 error 0.064 [0.016, 0.134]
+fdic24 all 0 reads 2.76 calls 0.69 error 0.016 [0.000, 0.040]
+fdic24 once 0 reads 2.01 calls 0.76 error 0.016 [0.000, 0.040]
+fdic24 adaptive 0 reads 2.00 calls 0.76 error 0.016 [0.000, 0.040]
+fdic24 single 0 reads 2.00 calls 0.76 error 0.016 [0.000, 0.040]
+fdic24 column 0 reads 2.01 calls 0.76 error 0.016 [0.000, 0.040]
+fdic24 distance 0.02 reads 0.87 calls 0.22 error 0.191 [0.104, 0.306]
+main exact {"tables": 143, "mean": 0.31310776646007593, "median": 0.3333333333333333}
+main half_or_more 42
+main never 28
+main merged {"tables": 143, "mean": 0.3327991452991453, "median": 0.3333333333333333}
+main unique_any {"exact": {"tables": 58, "mean": 0.3242343502521712, "median": 0.3333333333333333}, "row": {"tables": 58, "mean": 0.1800435497190061, "median": 0.13392857142857142}}
+main median_rules 4
+main max_rules 216
+main repo {"apache_incubator-kie-drools": {"only": {"tables": 78, "mean": 0.3769331963803791, "median": 0.39035714285714285}, "without": {"tables": 65, "mean": 0.2365172505557121, "median": 0.19444444444444445}}, "bpmn-io_dmn-js": {"only": {"tables": 7, "mean": 0.32341269841269843, "median": 0.3333333333333333}, "without": {"tables": 136, "mean": 0.3125773655507498, "median": 0.3333333333333333}}, "camunda-consulting_camunda-7-code-examples": {"only": {"tables": 17, "mean": 0.21467146687734923, "median": 0.19444444444444445}, "without": {"tables": 126, "mean": 0.3263888544990152, "median": 0.3333333333333333}}, "camunda_camunda-bpm-examples": {"only": {"tables": 1, "mean": 0.2, "median": 0.2}, "without": {"tables": 142, "mean": 0.31390430002669617, "median": 0.3333333333333333}}, "camunda_camunda-bpm-platform": {"only": {"tables": 5, "mean": 0.20595238095238094, "median": 0.16666666666666666}, "without": {"tables": 138, "mean": 0.3169902079639779, "median": 0.3333333333333333}}, "camunda_dmn-scala": {"only": {"tables": 14, "mean": 0.2759259259259259, "median": 0.3333333333333333}, "without": {"tables": 129, "mean": 0.31714300496765807, "median": 0.3333333333333333}}, "dmn-tck_tck": {"only": {"tables": 8, "mean": 0.4865740740740741, "median": 0.6203703703703705}, "without": {"tables": 135, "mean": 0.3028282815644316, "median": 0.3333333333333333}}, "goldmansachs_jdmn": {"only": {"tables": 12, "mean": 0.03125, "median": 0.0}, "without": {"tables": 131, "mean": 0.3389267985022203, "median
+main hit {"A": {"tables": 12, "mean": 0.34483478576615834, "median": 0.2583333333333333}, "C": {"tables": 10, "mean": 0.2165832315832316, "median": 0.21823361823361823}, "CCOUNT": {"tables": 2, "mean": 0.2777777777777778, "median": 0.2777777777777778}, "CMAX": {"tables": 6, "mean": 0.5314814814814814, "median": 0.5944444444444444}, "CMIN": {"tables": 3, "mean": 0.32042328042328044, "median": 0.4057142857142857}, "CSUM": {"tables": 17, "mean": 0.11771142800554565, "median": 0.0}, "F": {"tables": 21, "mean": 0.3304059091724158, "median": 0.3333333333333333}, "O": {"tables": 5, "mean": 0.23703703703703705, "median": 0.0}, "P": {"tables": 12, "mean": 0.5418304573512907, "median": 0.5777777777777777}, "R": {"tables": 9, "mean": 0.2745002939447384, "median": 0.125}, "U": {"tables": 46, "mean": 0.3188603235963484, "median": 0.3333333333333333}}
+main hits {"rule or output order": {"tables": 14, "mean": 0.26112055933484507, "median": 0.1125}, "collect": {"tables": 38, "mean": 0.23349054941160205, "median": 0.1468253968253968}}
+main rules {"2-3": {"tables": 47, "mean": 0.3993945095768804, "median": 0.5}, "4-6": {"tables": 66, "mean": 0.3240402241104113, "median": 0.3333333333333333}, "7-20": {"tables": 27, "mean": 0.1621616586431401, "median": 0.11538461538461539}, "21-1000000000": {"tables": 3, "mean": 0.07928302634184987, "median": 0.11437908496732026}}
+all exact {"tables": 172, "mean": 0.3116692317417536, "median": 0.3333333333333333}
+all half_or_more 48
+all never 30
+all merged {"tables": 172, "mean": 0.3269675495961833, "median": 0.3333333333333333}
+all unique_any {"exact": {"tables": 81, "mean": 0.32722433078222735, "median": 0.3333333333333333}, "row": {"tables": 81, "mean": 0.19918756235023483, "median": 0.125}}
+all median_rules 4.0
+all max_rules 216
+all repo {"apache_incubator-kie-drools": {"only": {"tables": 87, "mean": 0.3634183691260444, "median": 0.375}, "without": {"tables": 85, "mean": 0.2587024675954795, "median": 0.2}}, "bpmn-io_dmn-js": {"only": {"tables": 10, "mean": 0.3138888888888889, "median": 0.35416666666666663}, "without": {"tables": 162, "mean": 0.3115322158684737, "median": 0.32600732600732596}}, "camunda-consulting_camunda-7-code-examples": {"only": {"tables": 17, "mean": 0.21467146687734923, "median": 0.19444444444444445}, "without": {"tables": 155, "mean": 0.32230769627526895, "median": 0.3333333333333333}}, "camunda_camunda-bpm-examples": {"only": {"tables": 1, "mean": 0.2, "median": 0.2}, "without": {"tables": 171, "mean": 0.31232226818468783, "median": 0.3333333333333333}}, "camunda_camunda-bpm-platform": {"only": {"tables": 10, "mean": 0.22731237373737373, "median": 0.17424242424242425}, "without": {"tables": 162, "mean": 0.3168764451988141, "median": 0.3333333333333333}}, "camunda_dmn-scala": {"only": {"tables": 15, "mean": 0.27975308641975305, "median": 0.3333333333333333}, "without": {"tables": 157, "mean": 0.31471854498907853, "median": 0.3333333333333333}}, "dmn-tck_tck": {"only": {"tables": 11, "mean": 0.5408128908128909, "median": 0.6296296296296297}, "without": {"tables": 161, "mean": 0.2960134537927939, "median": 0.31868131868131866}}, "goldmansachs_jdmn": {"only": {"tables": 20, "mean": 0.12415220436000488, "median": 0.0}, "without": {"tables": 152, "mean": 0.3363425248182995, "median": 0.333333
+all hit {"A": {"tables": 15, "mean": 0.3622875816993464, "median": 0.26666666666666666}, "C": {"tables": 16, "mean": 0.20618444330553706, "median": 0.1902488425925926}, "CCOUNT": {"tables": 2, "mean": 0.2777777777777778, "median": 0.2777777777777778}, "CMAX": {"tables": 6, "mean": 0.5314814814814814, "median": 0.5944444444444444}, "CMIN": {"tables": 3, "mean": 0.32042328042328044, "median": 0.4057142857142857}, "CSUM": {"tables": 17, "mean": 0.11771142800554565, "median": 0.0}, "F": {"tables": 21, "mean": 0.3304059091724158, "median": 0.3333333333333333}, "O": {"tables": 5, "mean": 0.23703703703703705, "median": 0.0}, "P": {"tables": 12, "mean": 0.5418304573512907, "median": 0.5777777777777777}, "R": {"tables": 9, "mean": 0.2745002939447384, "median": 0.125}, "U": {"tables": 66, "mean": 0.3192554101192458, "median": 0.3333333333333333}}
+all hits {"rule or output order": {"tables": 14, "mean": 0.26112055933484507, "median": 0.1125}, "collect": {"tables": 44, "mean": 0.22740362851584442, "median": 0.17424242424242425}}
+all rules {"2-3": {"tables": 56, "mean": 0.41575221358384623, "median": 0.5}, "4-6": {"tables": 82, "mean": 0.3067984078202171, "median": 0.3333333333333333}, "7-20": {"tables": 29, "mean": 0.1628828578828579, "median": 0.11538461538461539}, "21-1000000000": {"tables": 5, "mean": 0.08878231580510992, "median": 0.11437908496732026}}
+left out {'violated': {'tables': 17, 'mean': 0.2800172214381632, 'median': 0.25}, 'not_constant': {'tables': 7, 'mean': 0.42994260204081636, 'median': 0.25}, 'repeated_input': {'tables': 5, 'mean': 0.21256125541125542, 'median': 0.18181818181818182}}

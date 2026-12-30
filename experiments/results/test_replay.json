@@ -1,0 +1,489 @@
+{
+ "random_traces": 5000,
+ "differences": 0,
+ "example_k8": {
+  "complete": {
+   "common phase": {
+    "read_at": [
+     [
+      0,
+      "111"
+     ],
+     [
+      4,
+      "111"
+     ],
+     [
+      12,
+      "111"
+     ]
+    ],
+    "reads": 9,
+    "calls": 3
+   },
+   "independent phases": {
+    "read_at": [
+     [
+      0,
+      "111"
+     ],
+     [
+      1,
+      "001"
+     ],
+     [
+      4,
+      "100"
+     ],
+     [
+      8,
+      "010"
+     ],
+     [
+      9,
+      "001"
+     ],
+     [
+      12,
+      "100"
+     ]
+    ],
+    "reads": 8,
+    "calls": 6
+   }
+  },
+  "one quarter missing": {
+   "common phase": {
+    "read_at": [
+     [
+      0,
+      "111"
+     ],
+     [
+      4,
+      "111"
+     ],
+     [
+      12,
+      "111"
+     ]
+    ],
+    "reads": 9,
+    "calls": 3
+   },
+   "independent phases": {
+    "read_at": [
+     [
+      0,
+      "111"
+     ],
+     [
+      1,
+      "001"
+     ],
+     [
+      4,
+      "100"
+     ],
+     [
+      8,
+      "010"
+     ],
+     [
+      9,
+      "001"
+     ],
+     [
+      12,
+      "100"
+     ]
+    ],
+    "reads": 8,
+    "calls": 6
+   }
+  },
+  "the due quarter missing": {
+   "common phase": {
+    "read_at": [
+     [
+      0,
+      "111"
+     ],
+     [
+      5,
+      "111"
+     ],
+     [
+      13,
+      "111"
+     ]
+    ],
+    "reads": 9,
+    "calls": 3
+   },
+   "independent phases": {
+    "read_at": [
+     [
+      0,
+      "111"
+     ],
+     [
+      1,
+      "001"
+     ],
+     [
+      5,
+      "100"
+     ],
+     [
+      8,
+      "010"
+     ],
+     [
+      9,
+      "001"
+     ],
+     [
+      13,
+      "100"
+     ]
+    ],
+    "reads": 8,
+    "calls": 6
+   }
+  }
+ },
+ "histories": {
+  "fdic08 sample": {
+   "entities": 8597,
+   "names": "all banks",
+   "split_index": 8,
+   "first": "20100331",
+   "last": "20111231",
+   "time_block": 1,
+   "part_of_the_test": "all"
+  },
+  "fdic08 k=1": {
+   "one_ttl": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 182994,
+    "calls": 60998
+   },
+   "equal_vector_common_phase": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 182994,
+    "calls": 60998
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 60998,
+    "wrong": 0,
+    "reads": 182994,
+    "calls": 60998
+   }
+  },
+  "fdic08 k=2": {
+   "one_ttl": {
+    "decisions": 60998,
+    "wrong": 497,
+    "reads": 103374,
+    "calls": 34458
+   },
+   "equal_vector_common_phase": {
+    "decisions": 60998,
+    "wrong": 497,
+    "reads": 103374,
+    "calls": 34458
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 60998,
+    "wrong": 452,
+    "reads": 103424,
+    "calls": 54260
+   }
+  },
+  "fdic08 k=3": {
+   "one_ttl": {
+    "decisions": 60998,
+    "wrong": 839,
+    "reads": 76890,
+    "calls": 25630
+   },
+   "equal_vector_common_phase": {
+    "decisions": 60998,
+    "wrong": 839,
+    "reads": 76890,
+    "calls": 25630
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 60998,
+    "wrong": 736,
+    "reads": 76910,
+    "calls": 45176
+   }
+  },
+  "fdic08 k=4": {
+   "one_ttl": {
+    "decisions": 60998,
+    "wrong": 1045,
+    "reads": 63603,
+    "calls": 21201
+   },
+   "equal_vector_common_phase": {
+    "decisions": 60998,
+    "wrong": 1045,
+    "reads": 63603,
+    "calls": 21201
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 60998,
+    "wrong": 981,
+    "reads": 63719,
+    "calls": 38618
+   }
+  },
+  "fdic08 k=6": {
+   "one_ttl": {
+    "decisions": 60998,
+    "wrong": 1373,
+    "reads": 50361,
+    "calls": 16787
+   },
+   "equal_vector_common_phase": {
+    "decisions": 60998,
+    "wrong": 1373,
+    "reads": 50361,
+    "calls": 16787
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 60998,
+    "wrong": 1241,
+    "reads": 50358,
+    "calls": 30243
+   }
+  },
+  "fdic08 k=8": {
+   "one_ttl": {
+    "decisions": 60998,
+    "wrong": 1567,
+    "reads": 43719,
+    "calls": 14573
+   },
+   "equal_vector_common_phase": {
+    "decisions": 60998,
+    "wrong": 1567,
+    "reads": 43719,
+    "calls": 14573
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 60998,
+    "wrong": 1397,
+    "reads": 43739,
+    "calls": 25465
+   }
+  },
+  "beijing sample": {
+   "entities": 12,
+   "names": [
+    "Aotizhongxin",
+    "Changping",
+    "Dingling",
+    "Dongsi",
+    "Guanyuan",
+    "Gucheng",
+    "Huairou",
+    "Nongzhanguan",
+    "Shunyi",
+    "Tiantan",
+    "Wanliu",
+    "Wanshouxigong"
+   ],
+   "split_index": 17520,
+   "first": "2015030100",
+   "last": "2015070323",
+   "time_block": 730,
+   "part_of_the_test": "first 3000 hours"
+  },
+  "beijing k=1": {
+   "one_ttl": {
+    "decisions": 33897,
+    "wrong": 0,
+    "reads": 203382,
+    "calls": 33897
+   },
+   "equal_vector_common_phase": {
+    "decisions": 33897,
+    "wrong": 0,
+    "reads": 203382,
+    "calls": 33897
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 33897,
+    "wrong": 0,
+    "reads": 203382,
+    "calls": 33897
+   }
+  },
+  "beijing k=2": {
+   "one_ttl": {
+    "decisions": 33897,
+    "wrong": 977,
+    "reads": 102384,
+    "calls": 17064
+   },
+   "equal_vector_common_phase": {
+    "decisions": 33897,
+    "wrong": 977,
+    "reads": 102384,
+    "calls": 17064
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 33897,
+    "wrong": 979,
+    "reads": 102375,
+    "calls": 17882
+   }
+  },
+  "beijing k=3": {
+   "one_ttl": {
+    "decisions": 33897,
+    "wrong": 2006,
+    "reads": 68544,
+    "calls": 11424
+   },
+   "equal_vector_common_phase": {
+    "decisions": 33897,
+    "wrong": 2006,
+    "reads": 68544,
+    "calls": 11424
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 33897,
+    "wrong": 1995,
+    "reads": 68551,
+    "calls": 12962
+   }
+  },
+  "beijing k=4": {
+   "one_ttl": {
+    "decisions": 33897,
+    "wrong": 2814,
+    "reads": 51528,
+    "calls": 8588
+   },
+   "equal_vector_common_phase": {
+    "decisions": 33897,
+    "wrong": 2814,
+    "reads": 51528,
+    "calls": 8588
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 33897,
+    "wrong": 2801,
+    "reads": 51532,
+    "calls": 10012
+   }
+  },
+  "beijing k=6": {
+   "one_ttl": {
+    "decisions": 33897,
+    "wrong": 4596,
+    "reads": 34488,
+    "calls": 5748
+   },
+   "equal_vector_common_phase": {
+    "decisions": 33897,
+    "wrong": 4596,
+    "reads": 34488,
+    "calls": 5748
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 33897,
+    "wrong": 4611,
+    "reads": 34467,
+    "calls": 7608
+   }
+  },
+  "beijing k=8": {
+   "one_ttl": {
+    "decisions": 33897,
+    "wrong": 5936,
+    "reads": 25950,
+    "calls": 4325
+   },
+   "equal_vector_common_phase": {
+    "decisions": 33897,
+    "wrong": 5936,
+    "reads": 25950,
+    "calls": 4325
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 33897,
+    "wrong": 5927,
+    "reads": 25957,
+    "calls": 6314
+   }
+  },
+  "beijing k=12": {
+   "one_ttl": {
+    "decisions": 33897,
+    "wrong": 8378,
+    "reads": 17412,
+    "calls": 2902
+   },
+   "equal_vector_common_phase": {
+    "decisions": 33897,
+    "wrong": 8378,
+    "reads": 17412,
+    "calls": 2902
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 33897,
+    "wrong": 8481,
+    "reads": 17396,
+    "calls": 4724
+   }
+  },
+  "beijing k=24": {
+   "one_ttl": {
+    "decisions": 33897,
+    "wrong": 12829,
+    "reads": 8814,
+    "calls": 1469
+   },
+   "equal_vector_common_phase": {
+    "decisions": 33897,
+    "wrong": 12829,
+    "reads": 8814,
+    "calls": 1469
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 33897,
+    "wrong": 12808,
+    "reads": 8796,
+    "calls": 3281
+   }
+  },
+  "beijing k=48": {
+   "one_ttl": {
+    "decisions": 33897,
+    "wrong": 17728,
+    "reads": 4458,
+    "calls": 743
+   },
+   "equal_vector_common_phase": {
+    "decisions": 33897,
+    "wrong": 17728,
+    "reads": 4458,
+    "calls": 743
+   },
+   "equal_vector_independent_phases": {
+    "decisions": 33897,
+    "wrong": 17894,
+    "reads": 4457,
+    "calls": 2842
+   }
+  }
+ }
+}

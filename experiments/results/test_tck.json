@@ -1,0 +1,647 @@
+{
+ "result_nodes": 3595,
+ "checked": 57,
+ "differences": 0,
+ "test_folders": 19,
+ "tables": 27,
+ "rules_that_matched": 66,
+ "rules": 129,
+ "by_hit_policy": {
+  "A": 6,
+  "C": 4,
+  "CCOUNT": 3,
+  "CMIN": 3,
+  "CSUM": 5,
+  "F": 6,
+  "O": 3,
+  "P": 8,
+  "R": 6,
+  "U": 13
+ },
+ "intermediate_taken_from_test": 3,
+ "expected_null": 0,
+ "skipped": {
+  "(not a decision table)": 3495,
+  "expression in a cell": 31,
+  "priority without an output order": 6,
+  "computed output": 3,
+  "intermediate decision outside the reader": 3
+ },
+ "lending": {
+  "final_decisions": 6,
+  "intermediate_values": 9,
+  "differences": 0
+ },
+ "deliberate_mistakes": {
+  "lower end closed instead of open and vice versa": 10,
+  "upper end closed instead of open and vice versa": 5,
+  "First takes the last rule": 3,
+  "Priority takes the lowest output": 1,
+  "Output order read as rule order": 2,
+  "Any read as Unique": 1,
+  "sum read as maximum": 10,
+  "minimum read as maximum": 3
+ },
+ "rows": [
+  [
+   "0004-simpletable-U",
+   "001",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0004-simpletable-U",
+   "002",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0004-simpletable-U",
+   "003",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0005-simpletable-A",
+   "001",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0005-simpletable-A",
+   "002",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0005-simpletable-A",
+   "003",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0006-simpletable-P1",
+   "001",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0006-simpletable-P1",
+   "002",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0006-simpletable-P1",
+   "003",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0007-simpletable-P2",
+   "001",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0007-simpletable-P2",
+   "002",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0007-simpletable-P2",
+   "003",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0010-multi-output-U",
+   "001",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0010-multi-output-U",
+   "002",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0010-multi-output-U",
+   "003",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0108-first-hitpolicy",
+   "001",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0108-first-hitpolicy",
+   "002",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0108-first-hitpolicy",
+   "003",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0109-ruleOrder-hitpolicy",
+   "001",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0109-ruleOrder-hitpolicy",
+   "002",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0109-ruleOrder-hitpolicy",
+   "003",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0110-outputOrder-hitpolicy",
+   "001",
+   "Approval Status",
+   "skipped: priority without an output order"
+  ],
+  [
+   "0110-outputOrder-hitpolicy",
+   "002",
+   "Approval Status",
+   "skipped: priority without an output order"
+  ],
+  [
+   "0110-outputOrder-hitpolicy",
+   "003",
+   "Approval Status",
+   "skipped: priority without an output order"
+  ],
+  [
+   "0111-first-hitpolicy-singleoutputcol",
+   "001",
+   "Advertisement",
+   "agrees"
+  ],
+  [
+   "0111-first-hitpolicy-singleoutputcol",
+   "002",
+   "Advertisement",
+   "agrees"
+  ],
+  [
+   "0111-first-hitpolicy-singleoutputcol",
+   "003",
+   "Advertisement",
+   "agrees"
+  ],
+  [
+   "0112-ruleOrder-hitpolicy-singleinoutcol",
+   "001",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0112-ruleOrder-hitpolicy-singleinoutcol",
+   "002",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0112-ruleOrder-hitpolicy-singleinoutcol",
+   "003",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0113-outputOrder-hitpolicy-singleinoutcol",
+   "001",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0113-outputOrder-hitpolicy-singleinoutcol",
+   "002",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0113-outputOrder-hitpolicy-singleinoutcol",
+   "003",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0114-min-collect-hitpolicy",
+   "001",
+   "CarInsurance",
+   "agrees"
+  ],
+  [
+   "0114-min-collect-hitpolicy",
+   "002",
+   "CarInsurance",
+   "agrees"
+  ],
+  [
+   "0114-min-collect-hitpolicy",
+   "003",
+   "CarInsurance",
+   "agrees"
+  ],
+  [
+   "0115-sum-collect-hitpolicy",
+   "001",
+   "Salary",
+   "agrees"
+  ],
+  [
+   "0115-sum-collect-hitpolicy",
+   "002",
+   "Salary",
+   "agrees"
+  ],
+  [
+   "0115-sum-collect-hitpolicy",
+   "003",
+   "Salary",
+   "agrees"
+  ],
+  [
+   "0116-count-collect-hitpolicy",
+   "001",
+   "Salary",
+   "agrees"
+  ],
+  [
+   "0116-count-collect-hitpolicy",
+   "002",
+   "Salary",
+   "agrees"
+  ],
+  [
+   "0116-count-collect-hitpolicy",
+   "003",
+   "Salary",
+   "agrees"
+  ],
+  [
+   "0117-multi-any-hitpolicy",
+   "001",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0117-multi-any-hitpolicy",
+   "002",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0117-multi-any-hitpolicy",
+   "003",
+   "Approval",
+   "agrees"
+  ],
+  [
+   "0118-multi-priority-hitpolicy",
+   "001",
+   "Approval Status",
+   "skipped: priority without an output order"
+  ],
+  [
+   "0118-multi-priority-hitpolicy",
+   "002",
+   "Approval Status",
+   "skipped: priority without an output order"
+  ],
+  [
+   "0118-multi-priority-hitpolicy",
+   "003",
+   "Approval Status",
+   "skipped: priority without an output order"
+  ],
+  [
+   "0119-multi-collect-hitpolicy",
+   "001",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0119-multi-collect-hitpolicy",
+   "002",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0119-multi-collect-hitpolicy",
+   "003",
+   "Approval Status",
+   "agrees"
+  ],
+  [
+   "0004-lending",
+   "001",
+   "ApplicationRiskScore",
+   "agrees"
+  ],
+  [
+   "0004-lending",
+   "001",
+   "Pre-bureauRiskCategory",
+   "agrees"
+  ],
+  [
+   "0004-lending",
+   "001",
+   "BureauCallType",
+   "agrees"
+  ],
+  [
+   "0004-lending",
+   "001",
+   "Post-bureauRiskCategory",
+   "agrees"
+  ],
+  [
+   "0004-lending",
+   "001",
+   "Eligibility",
+   "agrees"
+  ],
+  [
+   "0004-lending",
+   "001",
+   "Strategy",
+   "agrees"
+  ],
+  [
+   "0004-lending",
+   "001",
+   "Routing",
+   "agrees"
+  ],
+  [
+   "0008-listGen",
+   "004",
+   "listGen4",
+   "agrees"
+  ],
+  [
+   "0008-listGen",
+   "005",
+   "listGen5",
+   "skipped: computed output"
+  ],
+  [
+   "0017-tableTests",
+   "001",
+   "priceGt10",
+   "agrees"
+  ],
+  [
+   "0017-tableTests",
+   "002",
+   "priceInRange",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0017-tableTests",
+   "003",
+   "dateCompare1",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0017-tableTests",
+   "004",
+   "dateCompare2",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_20445ee0-744d-4488-a90e-136701510871",
+   "Compare String",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_20445ee0-744d-4488-a90e-136701510871",
+   "Compare Date",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_20445ee0-744d-4488-a90e-136701510871",
+   "Compare Number",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_20445ee0-744d-4488-a90e-136701510871",
+   "Compare Date and Time",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_20445ee0-744d-4488-a90e-136701510871",
+   "Compare Days and Time Duration",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_20445ee0-744d-4488-a90e-136701510871",
+   "Compare Years and Months Duration",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_20445ee0-744d-4488-a90e-136701510871",
+   "Compare Time",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_20445ee0-744d-4488-a90e-136701510871",
+   "Compare Boolean",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_58109f16-2e9b-496e-bfff-5f0adbfa0279",
+   "Compare String",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_58109f16-2e9b-496e-bfff-5f0adbfa0279",
+   "Compare Date",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_58109f16-2e9b-496e-bfff-5f0adbfa0279",
+   "Compare Number",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_58109f16-2e9b-496e-bfff-5f0adbfa0279",
+   "Compare Date and Time",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_58109f16-2e9b-496e-bfff-5f0adbfa0279",
+   "Compare Days and Time Duration",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_58109f16-2e9b-496e-bfff-5f0adbfa0279",
+   "Compare Years and Months Duration",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_58109f16-2e9b-496e-bfff-5f0adbfa0279",
+   "Compare Time",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_58109f16-2e9b-496e-bfff-5f0adbfa0279",
+   "Compare Boolean",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_9d09e1a1-d573-42f0-a026-da811bb73eeb",
+   "Compare String",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_9d09e1a1-d573-42f0-a026-da811bb73eeb",
+   "Compare Date",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_9d09e1a1-d573-42f0-a026-da811bb73eeb",
+   "Compare Number",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_9d09e1a1-d573-42f0-a026-da811bb73eeb",
+   "Compare Date and Time",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_9d09e1a1-d573-42f0-a026-da811bb73eeb",
+   "Compare Days and Time Duration",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_9d09e1a1-d573-42f0-a026-da811bb73eeb",
+   "Compare Years and Months Duration",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_9d09e1a1-d573-42f0-a026-da811bb73eeb",
+   "Compare Time",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0036-dt-variable-input",
+   "_9d09e1a1-d573-42f0-a026-da811bb73eeb",
+   "Compare Boolean",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0037-dt-on-bkm-implicit-params",
+   "_0de87bf9-0269-40b1-b7ac-767ae9a99b89",
+   "Person's description",
+   "skipped: computed output"
+  ],
+  [
+   "0037-dt-on-bkm-implicit-params",
+   "_20d7e21f-f58f-4a78-8074-a70cbf13de83",
+   "Person's description",
+   "skipped: computed output"
+  ],
+  [
+   "0039-dt-list-semantics",
+   "_a217c840-6ead-4cb7-a3e1-ad9df9c0c584",
+   "Symptom Analysis",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0039-dt-list-semantics",
+   "_07726176-a1a0-4e9e-9de2-16dba51556e2",
+   "Symptom Analysis",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0087-chapter-11-example",
+   "001",
+   "Strategy",
+   "skipped: intermediate decision outside the reader"
+  ],
+  [
+   "0087-chapter-11-example",
+   "002",
+   "Routing",
+   "skipped: expression in a cell"
+  ],
+  [
+   "0087-chapter-11-example",
+   "003a",
+   "Application risk score",
+   "agrees"
+  ],
+  [
+   "0087-chapter-11-example",
+   "003b",
+   "Pre-bureau risk category",
+   "agrees"
+  ],
+  [
+   "0087-chapter-11-example",
+   "003c",
+   "Bureau call type",
+   "agrees"
+  ],
+  [
+   "0087-chapter-11-example",
+   "003d",
+   "Eligibility",
+   "skipped: intermediate decision outside the reader"
+  ],
+  [
+   "0087-chapter-11-example",
+   "004",
+   "Strategy",
+   "skipped: intermediate decision outside the reader"
+  ],
+  [
+   "0087-chapter-11-example",
+   "004",
+   "Routing",
+   "skipped: expression in a cell"
+  ]
+ ]
+}

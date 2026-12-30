@@ -1,0 +1,6 @@
+Test.lean:3:0: error: forbidden axioms: [(Negative.uses_wish, [Negative.wish]),
+ (Negative.wish, [Negative.wish]),
+ (Negative.native._native.native_decide.ax_1_1, [Negative.native._native.native_decide.ax_1_1]),
+ (Negative.gap, [sorryAx]),
+ (Negative.native, [Negative.native._native.native_decide.ax_1_1])]
+exit code 1 (must not be 0)

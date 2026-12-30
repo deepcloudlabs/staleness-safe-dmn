@@ -1,0 +1,243 @@
+[
+ {
+  "trace": "cached value outside its envelope",
+  "reuse_cached_outcome": 0,
+  "outcome_of_the_box": 1,
+  "truth": 1
+ },
+ {
+  "trace": "refresh b, keep the old a",
+  "old_a_wrong_in": "2 of 2",
+  "point_of_the_box_wrong_in": "0 of 2"
+ },
+ {
+  "trace": "value read outside its envelope",
+  "box_after_read_safe": false,
+  "read_next": "a"
+ },
+ {
+  "trace": "two reads from different versions",
+  "taken_as_fresh": 1,
+  "any_true_instant": 0,
+  "same_version": 0,
+  "reads": 4,
+  "envelope_until_last_read": "unsafe, read a again"
+ },
+ {
+  "trace": "sides grow while reading",
+  "one_round_for_the_start": "enough",
+  "one_round_for_the_end": "not enough, read b"
+ },
+ {
+  "trace": "equal numbers of independent counters",
+  "taken_as_one_instant": 1,
+  "any_true_instant": 0,
+  "second_look": "a has changed, read again"
+ },
+ {
+  "trace": "a value changes and returns",
+  "equal_values": "accepted, outcome 1",
+  "any_true_instant": 0,
+  "counters": "differ, read again"
+ },
+ {
+  "trace": "reading takes time",
+  "decisions_with_a_read": 4000,
+  "safe_after_one_round": 3339,
+  "after_two_to_four": 490,
+  "by_snapshot": 169,
+  "snapshot_tries": 1048,
+  "given_up": 2,
+  "wrong": 0,
+  "one_round_with_old_sides_wrong": 89,
+  "one_round_with_old_sides_open": 1,
+  "of": 4000
+ },
+ {
+  "trace": "second look at values only",
+  "tries": 1048,
+  "equal_values_but_changed_between": 35,
+  "wrong_among_them": 1
+ },
+ {
+  "trace": "payment after a late timer",
+  "timer_only": "pays",
+  "check_at_the_effect": "decide again",
+  "new_model_at_5": "decide again",
+  "payment_at_4": "pays"
+ },
+ {
+  "trace": "the instant t = T",
+  "certain_at_T_for_ge": false,
+  "certain_at_T_for_gt": true,
+  "rule": "reuse only for t < T"
+ },
+ {
+  "trace": "inputs of different age",
+  "without_ages": 6,
+  "with_ages": 3.0
+ },
+ {
+  "trace": "no drift at all",
+  "lifetime": "infinite"
+ },
+ {
+  "trace": "selector",
+  "essential": 3,
+  "reads_one_by_one_at_most": 2
+ },
+ {
+  "trace": "silent change inside a zone",
+  "old_value_of_a": 0,
+  "truth": 1,
+  "box_of_zones": "unsafe, ask for a"
+ },
+ {
+  "trace": "a report on its way",
+  "state_of_the_cache": "the same",
+  "truth": "0 or 1"
+ },
+ {
+  "trace": "push with races",
+  "runs": 3000,
+  "settled_and_right": 3000,
+  "answers_with_empty_channels": 90642,
+  "wrong": 0,
+  "answers_with_messages_in_transit": 2415,
+  "wrong_among_them": 1759
+ },
+ {
+  "trace": "push with a bounded delay",
+  "runs": 1500,
+  "delay": 3,
+  "requests": 18790,
+  "at_once": 16352,
+  "after_reads": 990,
+  "by_snapshot": 1447,
+  "no_answer": 1,
+  "wrong": 0,
+  "values_read": 28363,
+  "wait_median": 22,
+  "wait_95": 54,
+  "wait_max": 167,
+  "answers_with_a_zone_younger_than_the_delay": 624,
+  "zones_alone": 16590,
+  "zones_alone_wrong": 19
+ },
+ {
+  "trace": "push with a marker",
+  "runs": 3000,
+  "answers": 57307,
+  "wrong_at_the_instant_of_the_markers": 0,
+  "tried_again": 6881,
+  "still_the_outcome_when_the_last_marker_is_back": 56347
+ },
+ {
+  "trace": "push with a marker, zones may overtake",
+  "runs": 3000,
+  "answers": 59773,
+  "wrong_at_the_instant_of_the_markers": 0,
+  "tried_again": 6924,
+  "still_the_outcome_when_the_last_marker_is_back": 58801
+ },
+ {
+  "trace": "an old zone arrives late",
+  "installed": "answers 0, truth 1",
+  "ignored_by_the_source": "right",
+  "active_number_with_the_marker": "reveals the old zone"
+ },
+ {
+  "trace": "zones overtake each other",
+  "runs": 3000,
+  "every_zone_installed_wrong": 12,
+  "every_zone_installed_no_answer": 0,
+  "older_zones_ignored_wrong": 0,
+  "older_zones_ignored_no_answer": 0
+ },
+ {
+  "trace": "x XOR x, n copies, n = 1..6",
+  "essential": 0,
+  "asked_by_pair_propagation": "n"
+ },
+ {
+  "trace": "list of boxes against shared diagram",
+  "rows": [
+   {
+    "pairs": 1,
+    "null_boxes": 2,
+    "boxes": 3,
+    "nodes": 4,
+    "nodes_bad_order": 4
+   },
+   {
+    "pairs": 2,
+    "null_boxes": 4,
+    "boxes": 7,
+    "nodes": 6,
+    "nodes_bad_order": 8
+   },
+   {
+    "pairs": 3,
+    "null_boxes": 8,
+    "boxes": 15,
+    "nodes": 8,
+    "nodes_bad_order": 16
+   },
+   {
+    "pairs": 4,
+    "null_boxes": 16,
+    "boxes": 31,
+    "nodes": 10,
+    "nodes_bad_order": 32
+   },
+   {
+    "pairs": 5,
+    "null_boxes": 32,
+    "boxes": 63,
+    "nodes": 12,
+    "nodes_bad_order": 64
+   },
+   {
+    "pairs": 6,
+    "null_boxes": 64,
+    "boxes": 127,
+    "nodes": 14,
+    "nodes_bad_order": 128
+   },
+   {
+    "pairs": 7,
+    "null_boxes": 128,
+    "boxes": 255,
+    "nodes": 16,
+    "nodes_bad_order": 256
+   },
+   {
+    "pairs": 8,
+    "null_boxes": 256,
+    "boxes": 511,
+    "nodes": 18,
+    "nodes_bad_order": 512
+   },
+   {
+    "pairs": 9,
+    "null_boxes": 512,
+    "boxes": 1023,
+    "nodes": 20,
+    "nodes_bad_order": 1024
+   },
+   {
+    "pairs": 10,
+    "null_boxes": 1024,
+    "boxes": 2047,
+    "nodes": 22,
+    "nodes_bad_order": 2048
+   }
+  ]
+ },
+ {
+  "trace": "affordability as a ratio",
+  "cases": 5967,
+  "differences": 0,
+  "dividing_by_a_negative_income": "wrong"
+ }
+]

@@ -1,0 +1,9 @@
+{
+ "graphs": 5000,
+ "trees": 2808,
+ "boxes": 15000,
+ "tree_boxes": 8424,
+ "equal": 14887,
+ "larger": 113,
+ "unique_direct": 7839
+}

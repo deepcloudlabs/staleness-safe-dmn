@@ -1,0 +1,17 @@
+{
+ "points": 60000,
+ "differences": 0,
+ "special": {
+  "exact threshold": 18135,
+  "risk score 130, new customer": 691,
+  "disposable income <= 0": 13180
+ },
+ "outcomes": {
+  "Strategy BUREAU": 25100,
+  "Routing DECLINE": 40159,
+  "Routing ACCEPT": 15997,
+  "Strategy DECLINE": 33891,
+  "Strategy THROUGH": 1009,
+  "Routing REFER": 3844
+ }
+}

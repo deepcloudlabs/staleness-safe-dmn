@@ -1,0 +1,41 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Mathlib "rev":"58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf","inputRev":"v4.37.1"
+⚠ [18477/18481] Built Staleness.Audit (3.7s)
+info: Staleness/Audit.lean:35:0: 1574 declarations in 15 modules checked, only the axioms [propext, Classical.choice, Quot.sound] are used
+info: Staleness/Audit.lean:35:0: module audited: Staleness.Basic
+info: Staleness/Audit.lean:35:0: module audited: Staleness.Graph
+info: Staleness/Audit.lean:35:0: module audited: Staleness.Machine
+info: Staleness/Audit.lean:35:0: module audited: Staleness.PolyTime
+info: Staleness/Audit.lean:35:0: module audited: Staleness.Circuit
+info: Staleness/Audit.lean:35:0: module audited: Staleness.Symbolic
+info: Staleness/Audit.lean:35:0: module audited: Staleness.SymbolicPoly
+info: Staleness/Audit.lean:35:0: module audited: Staleness.CookLevin
+info: Staleness/Audit.lean:35:0: module audited: Staleness.Tables
+info: Staleness/Audit.lean:35:0: module audited: Staleness.Counting
+info: Staleness/Audit.lean:35:0: module audited: Staleness.UniqueAlg
+info: Staleness/Audit.lean:35:0: module audited: Staleness.Hardness
+info: Staleness/Audit.lean:35:0: module audited: Staleness.GraphAlg
+info: Staleness/Audit.lean:35:0: module audited: Staleness.Protocol
+info: Staleness/Audit.lean:35:0: module audited: Staleness.Paper
+info: Staleness/Audit.lean:37:0: 'Staleness.Paper.proposition_1' does not depend on any axioms
+info: Staleness/Audit.lean:38:0: 'Staleness.Paper.proposition_1_reuse' does not depend on any axioms
+info: Staleness/Audit.lean:39:0: 'Staleness.Paper.proposition_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:40:0: 'Staleness.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:41:0: 'Staleness.Paper.corollary_1a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:42:0: 'Staleness.Paper.corollary_1b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:43:0: 'Staleness.Paper.theorem_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:44:0: 'Staleness.Paper.theorem_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:45:0: 'Staleness.Paper.theorem_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:46:0: 'Staleness.Paper.remark_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:47:0: 'Staleness.Paper.theorem_5a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:48:0: 'Staleness.Paper.theorem_5b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:49:0: 'Staleness.Paper.theorem_5c' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:50:0: 'Staleness.Paper.theorem_5d' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:51:0: 'Staleness.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:52:0: 'Staleness.two_pow_le_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:53:0: 'Staleness.one_round_needs_one_instant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:54:0: 'Staleness.wrong_and_reused_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:55:0: 'Staleness.wrong_given_reused_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Staleness/Audit.lean:56:0: 'Staleness.sat3_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18478/18481] Ran Staleness.Audit:irArts
+Build completed successfully (18481 jobs).

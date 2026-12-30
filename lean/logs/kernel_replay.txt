@@ -1,0 +1,16 @@
+Staleness.Audit accepted
+Staleness.Basic accepted
+Staleness.Circuit accepted
+Staleness.CookLevin accepted
+Staleness.Counting accepted
+Staleness.Graph accepted
+Staleness.GraphAlg accepted
+Staleness.Hardness accepted
+Staleness.Machine accepted
+Staleness.Paper accepted
+Staleness.PolyTime accepted
+Staleness.Protocol accepted
+Staleness.Symbolic accepted
+Staleness.SymbolicPoly accepted
+Staleness.Tables accepted
+Staleness.UniqueAlg accepted

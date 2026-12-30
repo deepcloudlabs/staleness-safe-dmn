@@ -1,0 +1,221 @@
+[
+ {
+  "decision": "Strategy (before credit bureau)",
+  "tables": 6,
+  "inputs": 5,
+  "cells": 1680,
+  "outcomes": {
+   "DECLINE": 0.6017857142857143,
+   "BUREAU": 0.38035714285714284,
+   "THROUGH": 0.017857142857142856
+  },
+  "unknown": {
+   "Age": {
+    "final": 0.8125,
+    "every_table": 0.0,
+    "backward": 0.818
+   },
+   "Marital status": {
+    "final": 0.7178571428571429,
+    "every_table": 0.0,
+    "backward": 0.7186666666666667
+   },
+   "Employment status": {
+    "final": 0.5785714285714286,
+    "every_table": 0.0,
+    "backward": 0.5986666666666667
+   },
+   "Existing customer": {
+    "final": 0.8464285714285714,
+    "every_table": 0.525,
+    "backward": 0.838
+   },
+   "Burden": {
+    "final": 0.0625,
+    "every_table": 0.0125,
+    "backward": 0.058
+   }
+  },
+  "mean_final": 0.6035714285714286,
+  "mean_every_table": 0.1075,
+  "mean_backward": 0.6062666666666667,
+  "several": {
+   "boxes": 3854,
+   "stale": 9969,
+   "exact": 7953,
+   "propagated": 7958,
+   "tables": 9686,
+   "backward": 7985,
+   "safe": 954,
+   "safe_propagated": 954,
+   "safe_tables": 68,
+   "safe_backward": 954,
+   "differ": 5
+  },
+  "propagation_not_exact": [
+   {
+    "unknown": [
+     "Age",
+     "Marital status"
+    ],
+    "known": {
+     "Employment status": "UNEMPLOYED",
+     "Existing customer": "True",
+     "Burden": "3/5..7/10"
+    },
+    "essential": [
+     "Marital status"
+    ],
+    "propagated": [
+     "Age",
+     "Marital status"
+    ]
+   },
+   {
+    "unknown": [
+     "Age",
+     "Marital status"
+    ],
+    "known": {
+     "Employment status": "UNEMPLOYED",
+     "Existing customer": "True",
+     "Burden": "3/5..7/10"
+    },
+    "essential": [
+     "Marital status"
+    ],
+    "propagated": [
+     "Age",
+     "Marital status"
+    ]
+   },
+   {
+    "unknown": [
+     "Age",
+     "Marital status"
+    ],
+    "known": {
+     "Employment status": "UNEMPLOYED",
+     "Existing customer": "True",
+     "Burden": "3/5"
+    },
+    "essential": [
+     "Marital status"
+    ],
+    "propagated": [
+     "Age",
+     "Marital status"
+    ]
+   },
+   {
+    "unknown": [
+     "Age",
+     "Marital status"
+    ],
+    "known": {
+     "Employment status": "UNEMPLOYED",
+     "Existing customer": "True",
+     "Burden": "3/5"
+    },
+    "essential": [
+     "Marital status"
+    ],
+    "propagated": [
+     "Age",
+     "Marital status"
+    ]
+   },
+   {
+    "unknown": [
+     "Age",
+     "Marital status"
+    ],
+    "known": {
+     "Employment status": "UNEMPLOYED",
+     "Existing customer": "True",
+     "Burden": "3/5"
+    },
+    "essential": [
+     "Marital status"
+    ],
+    "propagated": [
+     "Age",
+     "Marital status"
+    ]
+   }
+  ],
+  "propagation_ms": {
+   "median": 1.8214500159956515,
+   "max": 27.881499961949885
+  }
+ },
+ {
+  "decision": "Routing (after credit bureau)",
+  "tables": 4,
+  "inputs": 7,
+  "cells": 43680,
+  "outcomes": {
+   "DECLINE": 0.7626373626373626,
+   "REFER": 0.015247252747252747,
+   "ACCEPT": 0.2221153846153846
+  },
+  "unknown": {
+   "Age": {
+    "final": 0.9677197802197802,
+    "every_table": 0.0,
+    "backward": 0.974
+   },
+   "Marital status": {
+    "final": 0.9684065934065934,
+    "every_table": 0.0,
+    "backward": 0.9686666666666667
+   },
+   "Employment status": {
+    "final": 0.9368131868131868,
+    "every_table": 0.0,
+    "backward": 0.9433333333333334
+   },
+   "Existing customer": {
+    "final": 0.9524725274725274,
+    "every_table": 0.7153846153846154,
+    "backward": 0.952
+   },
+   "Burden": {
+    "final": 0.5,
+    "every_table": 0.0,
+    "backward": 0.488
+   },
+   "Credit score": {
+    "final": 0.6428571428571429,
+    "every_table": 0.01607142857142857,
+    "backward": 0.6353333333333333
+   },
+   "Bankrupt": {
+    "final": 0.5252747252747253,
+    "every_table": 0.5252747252747253,
+    "backward": 0.528
+   }
+  },
+  "mean_final": 0.7847919937205651,
+  "mean_every_table": 0.17953296703296706,
+  "mean_backward": 0.7841904761904763,
+  "several": {
+   "boxes": 3969,
+   "stale": 14082,
+   "exact": 7968,
+   "propagated": 7968,
+   "tables": 13344,
+   "backward": 7978,
+   "safe": 1601,
+   "safe_propagated": 1601,
+   "safe_tables": 67,
+   "safe_backward": 1601,
+   "differ": 0
+  },
+  "propagation_not_exact": [],
+  "propagation_ms": {
+   "median": 3.6413000198081136,
+   "max": 41.50870000012219
+  }
+ }
+]

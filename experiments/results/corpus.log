@@ -1,0 +1,47 @@
+files 3073 tables 2147 read 1526 distinct 464
+{'expression in a cell': 506, 'output outside the output order': 6, 'no inputs or no rules': 73, 'priority without an output order': 33, 'file: OSError': 5, 'file: XMLSyntaxError': 5, 'comparison with a non-number': 1, 'mixed types in one column': 2}
+studied (>=1 numeric input, >=2 inputs, >=2 rules, >=2 outcomes): 172
+all 172 exact mean 0.312 median 0.333 | row mean 0.094 median 0.000
+A 15 exact mean 0.362 median 0.267 | row mean 0.296 median 0.125
+C 16 exact mean 0.206 median 0.190 | row mean 0.000 median 0.000
+CCOUNT 2 exact mean 0.278 median 0.278 | row mean 0.000 median 0.000
+CMAX 6 exact mean 0.531 median 0.594 | row mean 0.000 median 0.000
+CMIN 3 exact mean 0.320 median 0.406 | row mean 0.000 median 0.000
+CSUM 17 exact mean 0.118 median 0.000 | row mean 0.000 median 0.000
+F 21 exact mean 0.330 median 0.333 | row mean 0.000 median 0.000
+O 5 exact mean 0.237 median 0.000 | row mean 0.000 median 0.000
+P 12 exact mean 0.542 median 0.578 | row mean 0.000 median 0.000
+R 9 exact mean 0.275 median 0.125 | row mean 0.000 median 0.000
+U 66 exact mean 0.319 median 0.333 | row mean 0.177 median 0.134
+steps [('distinct', 464), ('a numeric input', 290), ('two inputs', 179), ('two rules', 174), ('two outcomes', 172)]
+all (172, 0.312, 0.333) merged atoms 0.327 0.333
+  hit policy violated somewhere (17, 0.28, 0.25) | never (155, 0.315, 0.333)
+  only constant outputs (165, 0.307, 0.333) | other (7, 0.43, 0.25)
+  an input expression twice (5, 0.213, 0.182)
+  strict (valid, constant, no repeated input) (143, 0.313, 0.333)
+  repo apache_incubator-kie-drools: (87, 0.363, 0.375) | without it (85, 0.259, 0.2)
+  repo bpmn-io_dmn-js: (10, 0.314, 0.354) | without it (162, 0.312, 0.326)
+  repo camunda-consulting_camunda-7-code-examples: (17, 0.215, 0.194) | without it (155, 0.322, 0.333)
+  repo camunda_camunda-bpm-examples: (1, 0.2, 0.2) | without it (171, 0.312, 0.333)
+  repo camunda_camunda-bpm-platform: (10, 0.227, 0.174) | without it (162, 0.317, 0.333)
+  repo camunda_dmn-scala: (15, 0.28, 0.333) | without it (157, 0.315, 0.333)
+  repo dmn-tck_tck: (11, 0.541, 0.63) | without it (161, 0.296, 0.319)
+  repo goldmansachs_jdmn: (20, 0.124, 0.0) | without it (152, 0.336, 0.333)
+  repo red6_dmn-check: (1, 0.1, 0.1) | without it (171, 0.313, 0.333)
+  hit A: (15, 0.362, 0.267) | without it (157, 0.307, 0.333)
+  hit C: (16, 0.206, 0.19) | without it (156, 0.322, 0.333)
+  hit CCOUNT: (2, 0.278, 0.278) | without it (170, 0.312, 0.333)
+  hit CMAX: (6, 0.531, 0.594) | without it (166, 0.304, 0.326)
+  hit CMIN: (3, 0.32, 0.406) | without it (169, 0.312, 0.333)
+  hit CSUM: (17, 0.118, 0.0) | without it (155, 0.333, 0.333)
+  hit F: (21, 0.33, 0.333) | without it (151, 0.309, 0.319)
+  hit O: (5, 0.237, 0.0) | without it (167, 0.314, 0.333)
+  hit P: (12, 0.542, 0.578) | without it (160, 0.294, 0.304)
+  hit R: (9, 0.275, 0.125) | without it (163, 0.314, 0.333)
+  hit U: (66, 0.319, 0.333) | without it (106, 0.307, 0.323)
+  rules 2-3: (56, 0.416, 0.5)
+  rules 4-6: (82, 0.307, 0.333)
+  rules 7-20: (29, 0.163, 0.115)
+  rules 21-1000000000: (5, 0.089, 0.114)
+  valid U/A 64 exact 0.34 row 0.17
+rules max 1000 regions max 10001 compile ms median 0.03 max 10486.2

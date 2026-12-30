@@ -1,0 +1,5 @@
+beijing stations 12 hours 35064
+beijing target 3% tuned [1, 8, 3, 96, 96, 24]: 1.597% 1.529 reads | once 0.1: 2.193% 0.685 reads | column 0.1: 1.166% 1.331 reads | distance 4: 3.620% 2.448 reads
+beijing target 1% tuned [1, 8, 2, 96, 96, 24]: 0.986% 1.695 reads | once 0.05: 0.961% 0.842 reads | column 0.05: 0.554% 1.663 reads
+beijing target 0.3% tuned [1, 4, 1, 96, 96, 24]: 0.178% 2.318 reads | once 0.02: 0.272% 1.017 reads | column 0.02: 0.223% 2.001 reads
+beijing target 0.1% tuned [1, 2, 1, 96, 24, 24]: 0.063% 2.600 reads | once 0.002: 0.028% 1.452 reads | column 0.01: 0.106% 2.247 reads

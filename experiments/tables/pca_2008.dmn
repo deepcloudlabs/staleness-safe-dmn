@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 12 CFR 325.103 before 2015. Ratios in percent: total risk-based, tier 1 risk-based, leverage. Simplified: no supervisory orders, no exception for highly rated banks, no critically undercapitalized category. -->
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="d" name="pca_2008" namespace="http://example.org/tables">
+ <decision id="t" name="pca_2008">
+  <decisionTable hitPolicy="FIRST">
+   <input id="i0"><inputExpression typeRef="number"><text>RBCRWAJ</text></inputExpression></input>
+   <input id="i1"><inputExpression typeRef="number"><text>IDT1RWAJR</text></inputExpression></input>
+   <input id="i2"><inputExpression typeRef="number"><text>RBC1AAJ</text></inputExpression></input>
+   <output id="o"></output>
+   <rule id="r0"><inputEntry><text>&gt;=10</text></inputEntry><inputEntry><text>&gt;=6</text></inputEntry><inputEntry><text>&gt;=5</text></inputEntry><outputEntry><text>"well"</text></outputEntry></rule>
+   <rule id="r1"><inputEntry><text>&gt;=8</text></inputEntry><inputEntry><text>&gt;=4</text></inputEntry><inputEntry><text>&gt;=4</text></inputEntry><outputEntry><text>"adequate"</text></outputEntry></rule>
+   <rule id="r2"><inputEntry><text>&lt;6</text></inputEntry><inputEntry><text>-</text></inputEntry><inputEntry><text>-</text></inputEntry><outputEntry><text>"significantly under"</text></outputEntry></rule>
+   <rule id="r3"><inputEntry><text>-</text></inputEntry><inputEntry><text>&lt;3</text></inputEntry><inputEntry><text>-</text></inputEntry><outputEntry><text>"significantly under"</text></outputEntry></rule>
+   <rule id="r4"><inputEntry><text>-</text></inputEntry><inputEntry><text>-</text></inputEntry><inputEntry><text>&lt;3</text></inputEntry><outputEntry><text>"significantly under"</text></outputEntry></rule>
+   <rule id="r5"><inputEntry><text>-</text></inputEntry><inputEntry><text>-</text></inputEntry><inputEntry><text>-</text></inputEntry><outputEntry><text>"under"</text></outputEntry></rule>
+  </decisionTable>
+ </decision>
+</definitions>

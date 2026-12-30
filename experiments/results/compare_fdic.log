@@ -1,0 +1,58 @@
+fdic08 once|0.2 independent phases nan% ratio nan None | other seeds {'common': [nan, nan], 'independent': [nan, nan]}
+fdic08 once|0.2 reads 0.506 error 0.971% tuned nan% one nan% ratio nan {} {} None calls 0.215 same error reads 1.0558158858881834
+    neighbours [] None
+    stale 159204 left env 22.062% left box 1.262% | any left 1.984% of decisions | reused 47910 any left 1.407% sum left/reused 2.432% wrong 584 1.219% | wrong after read 8 | envelope: any left 17240 reused 15449 32.246% sum/reused 66.097% | optimistic 562 | read outside 241 reopened 33 extra reads 40 no cached 0 rounds 13121
+fdic08 once|0.1 independent phases nan% ratio nan None | other seeds {'common': [nan, nan], 'independent': [nan, nan]}
+fdic08 once|0.1 reads 0.683 error 0.425% tuned nan% one nan% ratio nan {} {} None calls 0.313 same error reads 1.3912025652328615
+    neighbours [] None
+    stale 159204 left env 10.963% left box 0.660% | any left 1.026% of decisions | reused 41894 any left 0.609% sum left/reused 1.034% wrong 240 0.573% | wrong after read 19 | envelope: any left 8913 reused 7000 16.709% sum/reused 32.904% | optimistic 249 | read outside 200 reopened 10 extra reads 10 no cached 0 rounds 19114
+fdic08 once|0.05 independent phases 1.246% ratio 7.172881747873824 [5.705036712445207, 9.148371615218608] | other seeds {'common': [1.248, 1.33], 'independent': [1.268, 1.329]}
+fdic08 once|0.05 reads 0.956 error 0.174% tuned 1.287% one 1.929% ratio 7.4 {'entities': [5.9, 9.6, 0, 0]} {'entities': [0.99, 1.23]} None calls 0.480 same error reads 1.8105579028640957
+    neighbours [('(3, 8, 8)', np.float64(0.898), np.float64(1.482)), ('(2, 8, 8)', np.float64(1.0427), np.float64(0.9918))] 0.39782510194834614
+    stale 159204 left env 5.083% left box 0.314% | any left 0.518% of decisions | reused 31749 any left 0.252% sum left/reused 0.444% wrong 75 0.236% | wrong after read 31 | envelope: any left 4441 reused 2541 8.003% sum/reused 14.753% | optimistic 97 | read outside 134 reopened 1 extra reads 1 no cached 0 rounds 29250
+fdic08 once|0.02 independent phases 0.637% ratio 20.450096349809282 [12.729931327819303, 39.88604460506281] | other seeds {'common': [0.608, 0.684], 'independent': [0.646, 0.693]}
+fdic08 once|0.02 reads 1.263 error 0.031% tuned 0.633% one 1.372% ratio 20.3 {'entities': [12.6, 39.2, 0, 0]} {'entities': [0.52, 0.69]} None calls 0.647 same error reads 2.5293857075273793
+    neighbours [('(2, 8, 8)', np.float64(1.0427), np.float64(0.9918)), ('(1, 8, 8)', np.float64(1.4778), np.float64(0.2836))] 0.506103993971364
+    stale 159204 left env 2.021% left box 0.136% | any left 0.231% of decisions | reused 21521 any left 0.070% sum left/reused 0.144% wrong 14 0.065% | wrong after read 5 | envelope: any left 1850 reused 659 3.062% sum/reused 5.320% | optimistic 18 | read outside 102 reopened 0 extra reads 0 no cached 0 rounds 39477
+fdic08 once|0.01 independent phases 0.286% ratio 12.444827586206891 [7.182690799755564, 26.83965233028623] | other seeds {'common': [0.257, 0.314], 'independent': [0.299, 0.344]}
+fdic08 once|0.01 reads 1.480 error 0.023% tuned 0.283% one 1.092% ratio 12.3 {'entities': [7.0, 26.2, 0, 0]} {'entities': [0.19, 0.34]} None calls 0.746 same error reads 2.593910182847525
+    neighbours [('(1, 8, 8)', np.float64(1.4778), np.float64(0.2836)), ('(1, 3, 3)', np.float64(1.8404), np.float64(0.1639))] 0.0068282535950076615
+    stale 159204 left env 0.984% left box 0.082% | any left 0.141% of decisions | reused 15492 any left 0.052% sum left/reused 0.090% wrong 8 0.052% | wrong after read 6 | envelope: any left 890 reused 187 1.207% sum/reused 2.111% | optimistic 14 | read outside 65 reopened 0 extra reads 0 no cached 0 rounds 45506
+fdic08 once|0.002 independent phases 0.108% ratio 33.05709859091217 [8.916971237883363, inf] | other seeds {'common': [0.085, 0.117], 'independent': [0.1, 0.131]}
+fdic08 once|0.002 reads 2.155 error 0.003% tuned 0.100% one 0.527% ratio 30.6 {'entities': [8.7, inf, 0, 730]} {'entities': [0.07, 0.12]} None calls 0.928 same error reads 2.9419871689782178
+    neighbours [('(1, 2, 2)', np.float64(2.1298), np.float64(0.1049)), ('(1, 2, 1)', np.float64(2.5649), np.float64(0.0246))] 0.05889223813112285
+    stale 159204 left env 0.195% left box 0.021% | any left 0.030% of decisions | reused 4414 any left 0.000% sum left/reused 0.000% wrong 0 0.000% | wrong after read 2 | envelope: any left 171 reused 3 0.068% sum/reused 0.136% | optimistic 2 | read outside 22 reopened 0 extra reads 0 no cached 0 rounds 56584
+fdic08 once|0 independent phases 0.016% ratio inf [inf, inf] | other seeds {'common': [0.011, 0.017], 'independent': [0.01, 0.016]}
+fdic08 once|0 reads 2.782 error 0.000% tuned 0.012% one 0.136% ratio inf {'entities': [inf, inf, 0, 2000]} {'entities': [0.01, 0.02]} None calls 0.999 same error reads None
+    neighbours [('(1, 2, 1)', np.float64(2.5649), np.float64(0.0246)), ('(1, 1, 1)', np.float64(3.0), np.float64(0.0))] 0.4996608892238133
+    stale 159204 left env 0.031% left box 0.004% | any left 0.008% of decisions | reused 31 any left 0.000% sum left/reused 0.000% wrong 0 0.000% | wrong after read 0 | envelope: any left 32 reused 0 0.000% sum/reused 0.000% | optimistic 0 | read outside 2 reopened 0 extra reads 0 no cached 0 rounds 60967
+fdic08 push {'decisions': 60998, 'wrong': 0, 'initial': 23790, 'reports': 1729, 'polls': 406, 'installs': 25925} values, zones and confirmations per decision 1.275
+fdic24 once|0.2 independent phases nan% ratio nan None | other seeds {'common': [nan, nan], 'independent': [nan, nan]}
+fdic24 once|0.2 reads 0.868 error 0.175% tuned nan% one nan% ratio nan {} {} None calls 0.218 same error reads 1.4910189159116198
+    neighbours [] None
+    stale 39420 left env 20.715% left box 0.183% | any left 0.246% of decisions | reused 9839 any left 0.224% sum left/reused 0.529% wrong 22 0.224% | wrong after read 0 | envelope: any left 3173 reused 3160 32.117% sum/reused 82.569% | optimistic 20 | read outside 5 reopened 0 extra reads 0 no cached 0 rounds 2743
+fdic24 once|0.1 independent phases nan% ratio nan None | other seeds {'common': [nan, nan], 'independent': [nan, nan]}
+fdic24 once|0.1 reads 0.889 error 0.127% tuned nan% one nan% ratio nan {} {} None calls 0.229 same error reads 1.5629470672389125
+    neighbours [] None
+    stale 39420 left env 10.731% left box 0.167% | any left 0.230% of decisions | reused 9699 any left 0.175% sum left/reused 0.392% wrong 16 0.165% | wrong after read 0 | envelope: any left 1734 reused 1698 17.507% sum/reused 42.767% | optimistic 15 | read outside 8 reopened 0 extra reads 0 no cached 0 rounds 2883
+fdic24 once|0.05 independent phases nan% ratio nan None | other seeds {'common': [nan, nan], 'independent': [nan, nan]}
+fdic24 once|0.05 reads 0.987 error 0.064% tuned nan% one nan% ratio nan {} {} None calls 0.266 same error reads 2.14642611137604
+    neighbours [] None
+    stale 39420 left env 5.753% left box 0.140% | any left 0.191% of decisions | reused 9234 any left 0.108% sum left/reused 0.206% wrong 8 0.087% | wrong after read 0 | envelope: any left 963 reused 903 9.779% sum/reused 23.229% | optimistic 8 | read outside 8 reopened 0 extra reads 0 no cached 0 rounds 3348
+fdic24 once|0.02 independent phases nan% ratio nan None | other seeds {'common': [nan, nan], 'independent': [nan, nan]}
+fdic24 once|0.02 reads 1.135 error 0.064% tuned nan% one nan% ratio nan {} {} None calls 0.330 same error reads 2.14642611137604
+    neighbours [] None
+    stale 39420 left env 2.339% left box 0.091% | any left 0.135% of decisions | reused 8425 any left 0.095% sum left/reused 0.166% wrong 8 0.095% | wrong after read 0 | envelope: any left 424 reused 364 4.320% sum/reused 9.531% | optimistic 8 | read outside 14 reopened 0 extra reads 0 no cached 0 rounds 4157
+fdic24 once|0.01 independent phases nan% ratio nan None | other seeds {'common': [nan, nan], 'independent': [nan, nan]}
+fdic24 once|0.01 reads 1.255 error 0.064% tuned nan% one nan% ratio nan {} {} None calls 0.404 same error reads 2.14642611137604
+    neighbours [] None
+    stale 39420 left env 1.180% left box 0.074% | any left 0.103% of decisions | reused 7500 any left 0.080% sum left/reused 0.120% wrong 6 0.080% | wrong after read 2 | envelope: any left 214 reused 153 2.040% sum/reused 4.547% | optimistic 8 | read outside 11 reopened 0 extra reads 0 no cached 0 rounds 5082
+fdic24 once|0.002 independent phases 0.136% ratio 4.27584075173096 [2.108181867801976, 18.982464765650608] | other seeds {'common': [0.081, 0.134], 'independent': [0.079, 0.135]}
+fdic24 once|0.002 reads 1.711 error 0.032% tuned 0.097% one 0.126% ratio 3.1 {'entities': [1.1, 16.5, 0, 34]} {'entities': [0.01, 0.13]} None calls 0.608 same error reads 2.8257033857892226
+    neighbours [('(3, 5, 5, 5)', np.float64(1.5949), np.float64(0.1113)), ('(2, 5, 5, 5)', np.float64(1.7268), np.float64(0.0954))] 0.8771084337349403
+    stale 39420 left env 0.393% left box 0.058% | any left 0.072% of decisions | reused 4933 any left 0.081% sum left/reused 0.162% wrong 4 0.081% | wrong after read 0 | envelope: any left 67 reused 31 0.628% sum/reused 1.541% | optimistic 4 | read outside 12 reopened 0 extra reads 0 no cached 0 rounds 7649
+fdic24 once|0 independent phases 0.072% ratio 4.552670623145402 [1.2054171447303712, inf] | other seeds {'common': [0.051, 0.083], 'independent': [0.04, 0.082]}
+fdic24 once|0 reads 2.007 error 0.016% tuned 0.049% one 0.094% ratio 3.1 {'entities': [0.7, inf, 0, 286]} {'entities': [-0.01, 0.08]} None calls 0.761 same error reads 2.798813119270916
+    neighbours [('(2, 4, 5, 4)', np.float64(1.8068), np.float64(0.0795)), ('(1, 5, 5, 5)', np.float64(2.1183), np.float64(0.0318))] 0.6435315131411077
+    stale 39420 left env 0.259% left box 0.038% | any left 0.056% of decisions | reused 3011 any left 0.033% sum left/reused 0.033% wrong 1 0.033% | wrong after read 1 | envelope: any left 45 reused 13 0.432% sum/reused 1.096% | optimistic 2 | read outside 8 reopened 0 extra reads 0 no cached 0 rounds 9571
+fdic24 push {'decisions': 12582, 'wrong': 0, 'initial': 10908, 'reports': 46, 'polls': 14, 'installs': 10968} values, zones and confirmations per decision 2.615

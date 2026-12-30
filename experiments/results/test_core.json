@@ -1,0 +1,14 @@
+{
+ "tables": 4000,
+ "boxes": 16000,
+ "safe": 6738,
+ "unsafe": 9262,
+ "essential_equal": 16000,
+ "unique_minimum": 16000,
+ "useless_refresh": 22921,
+ "lifetime": 872,
+ "still_certain_at_T": 226,
+ "uncertain_at_T": 289,
+ "infinite_lifetime": 357,
+ "cells": 473284
+}
