@@ -120,6 +120,7 @@ def reading_takes_time(runs=4000, seed=9):
     rng = random.Random(seed)
     first = more = budget = tries = given_up = naive_wrong = naive_open = naive = 0
     returned = returned_wrong = 0
+    split = split_wrong = framed = 0
     while first + more + budget + given_up < runs:
         t = random_table(rng, rng.choice("UFP"))
         if not all(isinstance(d, Numeric) and d.cuts for d in t.domains):
@@ -173,6 +174,12 @@ def reading_takes_time(runs=4000, seed=9):
                 returned += 1
                 returned_wrong += t.eval([hist[i][got[i]] for i in range(n)]) != f(last)
             if all(changes(i, got[i]) == changes(i, look[i]) for i in range(n)):
+                # the same try, but value and version come from two calls: the value one unit before the version
+                split += 1
+                split_wrong += t.eval([hist[i][got[i] - 1] for i in range(n)]) != f(last)
+                if all(changes(i, got[i] - 1) == changes(i, got[i]) for i in range(n)):   # a counter read before the value agrees
+                    framed += 1
+                    assert t.eval([hist[i][got[i] - 1] for i in range(n)]) == f(last)
                 assert t.eval([hist[i][got[i]] for i in range(n)]) == f(last)
                 budget += 1
                 break
@@ -182,6 +189,69 @@ def reading_takes_time(runs=4000, seed=9):
           by_snapshot=budget, snapshot_tries=tries, given_up=given_up, wrong=0,
           one_round_with_old_sides_wrong=naive_wrong, one_round_with_old_sides_open=naive_open, of=naive)
     trace("second look at values only", tries=tries, equal_values_but_changed_between=returned, wrong_among_them=returned_wrong)
+    trace("value and version from two calls", accepted=split, wrong_among_them=split_wrong,
+          value_between_two_equal_counters_accepted=framed, wrong_among_these=0)
+
+
+def split_value_and_version():
+    """AND.  At (1,0) the value a = 1 is read.  The source moves to (0,1).  Then the version of a is read, then b = 1 with its
+    version.  The second look finds both versions unchanged, but (1,1) never held."""
+    t = table(2, [((ONE, ONE), 1)])
+    hist, version = [(1, 0), (0, 1), (0, 1), (0, 1)], [(0, 0), (1, 1), (1, 1), (1, 1)]
+    a, b = hist[0][0], hist[2][1]
+    va, vb = version[1][0], version[2][1]
+    assert (va, vb) == version[3] and t.eval([a, b]) == 1 and all(t.eval(h) == 0 for h in hist)
+    together = version[0][0] == version[3][0]                 # (value, version) in one operation: version 0 has changed
+    framed = version[0][0] == version[1][0]                   # value between two reads of the counter: 0 and 1 differ
+    assert not together and not framed
+    trace("value and version read apart", second_look="passes, outcome 1", any_true_instant=0, read_in_one_operation="rejected",
+          value_between_two_counter_reads="rejected")
+
+
+def all_short_histories():
+    """Every history of (a, b) over six steps, 4^6 = 4096.  The values of a and b are read at 0 and 2, their last versions at 4 and 5.
+    First versions: with the value, or one step later.  Wrong: the pair that was read holds at none of the six steps."""
+    n = {"together": [0, 0], "apart": [0, 0], "apart, value between two equal counters": [0, 0]}
+    for h in product(product((0, 1), repeat=2), repeat=6):
+        ver = [[sum(h[k][i] != h[k - 1][i] for k in range(1, s + 1)) for s in range(6)] for i in (0, 1)]
+        wrong = (h[0][0], h[2][1]) not in h
+        together = ver[0][0] == ver[0][4] and ver[1][2] == ver[1][5]
+        apart = ver[0][1] == ver[0][4] and ver[1][3] == ver[1][5]
+        framed = apart and ver[0][0] == ver[0][1] and ver[1][2] == ver[1][3]
+        for k, accepted in zip(n, (together, apart, framed)):
+            n[k][0] += accepted
+            n[k][1] += accepted and wrong
+    assert n["together"][1] == n["apart, value between two equal counters"][1] == 0 < n["apart"][1]
+    trace("all histories of six steps", histories=4 ** 6, **{k.replace(", ", "_").replace(" ", "_") + "_accepted_and_wrong": v for k, v in n.items()})
+
+
+def lifetime_starts_at_tau(runs=3000, seed=11):
+    """The answer holds at tau, when the markers were sent, and arrives later.  A lifetime counts from tau."""
+    tau, T, back = 100, 3, 105
+    assert 106 < back + T and not 106 < tau + T and not 103 < tau + T and 102 < tau + T
+    trace("lifetime of an answer for tau", tau=tau, T=T, last_marker_back=back, counted_from_the_return="pays at 106",
+          counted_from_tau="refuses from 103 on, so at 105 and 106")
+    from test_core import random_table
+    rng = random.Random(seed)
+    done = used = naive = naive_wrong = 0
+    while done < runs:
+        t = random_table(rng, rng.choice("UFP"))
+        if not all(isinstance(d, Numeric) and d.cuts for d in t.domains):
+            continue
+        done += 1
+        x = [int(rng.choice(d.cuts)) + rng.randint(-3, 3) for d in t.domains]
+        drift = [rng.choice((-1, 0, 1)) for _ in x]            # each input moves in one direction, at most 1 per unit
+        T = compile_table(t).lifetime(x, lambda i, m: min(t.domains[i].reach(x[i], a, 1, 1) for a in atoms_of(m)))
+        delay = rng.randint(0, 5)
+        for u in range(delay, delay + 6):                      # effect u units after tau, delay = arrival of the answer
+            right = t.eval([v + u * d for v, d in zip(x, drift)]) == t.eval(x)
+            if u < T:
+                assert right
+                used += 1
+            if u - delay < T:
+                naive += 1
+                naive_wrong += not right
+    trace("lifetime of late answers", runs=runs, counted_from_tau=used, wrong=0, counted_from_the_return=naive, wrong_then=naive_wrong)
 
 
 def change_and_return():
@@ -530,6 +600,7 @@ def push_with_bounded_delay(runs=1500, seed=10, d=3, change=.05, steps=60):
                 send(down[i], now, ("read", req["id"]))
     waits.sort()
     trace("push with a bounded delay", runs=runs, delay=d, requests=sum(N.values()), **N, wrong=0, values_read=reads,
+          wait_95_of_all=sorted([0] * N["at_once"] + waits)[int(.95 * sum(N.values()))],
           wait_median=waits[len(waits) // 2], wait_95=waits[int(.95 * len(waits))], wait_max=waits[-1],
           answers_with_a_zone_younger_than_the_delay=young, zones_alone=alone, zones_alone_wrong=alone_wrong)
 
@@ -681,7 +752,7 @@ def burden():
 
 if __name__ == "__main__":
     for f in (cached_value_outside, partial_refresh, read_outside_envelope, torn_read, sides_grow_while_reading,
-              equal_local_counters, change_and_return, reading_takes_time, lifetime_and_payment, equality_at_T,
+              equal_local_counters, change_and_return, split_value_and_version, all_short_histories, reading_takes_time, lifetime_and_payment, lifetime_starts_at_tau, equality_at_T,
               mixed_ages, selector, silent_change_in_a_zone, report_on_its_way, push_with_races, push_with_bounded_delay,
               push_with_barrier, push_with_barrier_unordered, old_zone_arrives_late, zones_overtake, shared_input, list_against_diagram, burden):
         f()

@@ -41,6 +41,29 @@
   "counters": "differ, read again"
  },
  {
+  "trace": "value and version read apart",
+  "second_look": "passes, outcome 1",
+  "any_true_instant": 0,
+  "read_in_one_operation": "rejected",
+  "value_between_two_counter_reads": "rejected"
+ },
+ {
+  "trace": "all histories of six steps",
+  "histories": 4096,
+  "together_accepted_and_wrong": [
+   32,
+   0
+  ],
+  "apart_accepted_and_wrong": [
+   128,
+   24
+  ],
+  "apart_value_between_two_equal_counters_accepted_and_wrong": [
+   32,
+   0
+  ]
+ },
+ {
   "trace": "reading takes time",
   "decisions_with_a_read": 4000,
   "safe_after_one_round": 3339,
@@ -60,11 +83,34 @@
   "wrong_among_them": 1
  },
  {
+  "trace": "value and version from two calls",
+  "accepted": 169,
+  "wrong_among_them": 11,
+  "value_between_two_equal_counters_accepted": 65,
+  "wrong_among_these": 0
+ },
+ {
   "trace": "payment after a late timer",
   "timer_only": "pays",
   "check_at_the_effect": "decide again",
   "new_model_at_5": "decide again",
   "payment_at_4": "pays"
+ },
+ {
+  "trace": "lifetime of an answer for tau",
+  "tau": 100,
+  "T": 3,
+  "last_marker_back": 105,
+  "counted_from_the_return": "pays at 106",
+  "counted_from_tau": "refuses from 103 on, so at 105 and 106"
+ },
+ {
+  "trace": "lifetime of late answers",
+  "runs": 3000,
+  "counted_from_tau": 6208,
+  "wrong": 0,
+  "counted_from_the_return": 9050,
+  "wrong_then": 705
  },
  {
   "trace": "the instant t = T",
@@ -117,6 +163,7 @@
   "no_answer": 1,
   "wrong": 0,
   "values_read": 28363,
+  "wait_95_of_all": 26,
   "wait_median": 22,
   "wait_95": 54,
   "wait_max": 167,

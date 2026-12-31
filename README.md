@@ -63,7 +63,7 @@ Run all commands in `experiments/`. The scripts write to `results/` and replace 
 | `python drg.py` | Graphs of connected tables |
 | `python test_semantics.py [folder with DMN files]` | DMN reader against a second evaluator |
 | `python test_lending.py` | Lending model against a direct transcription |
-| `python test_protocol.py` | Pull and push protocol: traces, reads that take time, delays, messages that overtake each other |
+| `python test_protocol.py` | Pull and push protocol: traces, versions, all short histories of two inputs, reads that take time, late answers, delays, messages that overtake each other |
 | `python test_replay.py` | One expiry time and a vector of equal expiry times are the same policy |
 | `python test_tck.py <clone of dmn-tck/tck>` | Expected results of the DMN compatibility kit, commit `83608b1`. The clone is not included |
 
@@ -83,7 +83,7 @@ Run all commands in `experiments/`. The scripts write to `results/` and replace 
 | Sect. 7.4, running time | `python scale.py` | Depends on the machine |
 | Fig. 2, supplement tables | `python report.py` | Written to `src/` |
 
-Run the commands for Sect. 7.3 in this order, because later ones read the files of earlier ones. `report.py` works on the stored results, so it can be run on its own. Random seeds are fixed in the scripts and listed in Sect. S13 of the supplement.
+Run the commands for Sect. 7.3 in this order, because later ones read the files of earlier ones. `report.py` works on the stored results, so it can be run on its own. To rebuild Tables S7 and S8 from the stored counts for each bank and station (`results/raw_*.npz`), run `compare.py`, `prospective.py` and `report.py`. Ratios are infinite in bootstrap samples without an error of our method, so `compare.py` also gives absolute differences. Random seeds are fixed in the scripts and listed in Sect. S13 of the supplement.
 
 ### Proofs
 
@@ -128,3 +128,7 @@ Three limits matter when reading this table:
 | `data/lending1.dmn` | DMN Technology Compatibility Kit, [dmn-tck/tck](https://github.com/dmn-tck/tck), commit `83608b1` | Licence of that project |
 
 The capital categories are computed from published thresholds and are not the official status of any bank. The public DMN tables of Sect. 7.1 are not included, because their licences differ. The supplement lists the 11 repositories with their commits.
+
+## Licence
+
+The code, the Lean proofs, the DMN files in `experiments/tables/` and the stored results are released under the [MIT License](LICENSE). The input data in `experiments/data/` keep the terms listed above. The supplement (`supplement.pdf` and `src/`) belongs to the paper and is not covered by the MIT License.
